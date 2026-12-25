@@ -1,141 +1,299 @@
-<h2 id="Projects" style="margin: 2px 0px -15px;">Projects</h2>
+{%- assign projs = site.data.projects.main -%}
+{%- assign self_name = site.title | default: "Chaoyi Xu" -%}
+{%- assign total_projs = projs.size -%}
+{%- assign selected_projs = 0 -%}
+{%- capture raw_cats -%}{%- for item in projs -%}{%- assign item_sel = item.selected | default: item.highlight -%}{%- if item_sel -%}{%- assign selected_projs = selected_projs | plus: 1 -%}{%- endif -%}{%- if item.category and item.category != "" -%}{{ item.category }}||{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{%- assign proj_categories = raw_cats | split: "||" | uniq -%}
 
-<div class="publications">
-  <ol class="bibliography">
+<section class="content-section" aria-labelledby="projects">
+  <div class="section-header">
+    <h2 id="projects">Projects</h2>
+  </div>
 
-    {% for link in site.data.projects.main %}
+  <div class="filter-bar" data-proj-filters>
+    <div class="filter-row" role="group" aria-label="Filter projects by selection and category">
+      <div class="filter-group">
+        <button type="button" class="filter-chip is-active" data-proj-scope="all" aria-pressed="true">
+          All ({{ total_projs }})
+        </button>
+        {%- if selected_projs > 0 -%}
+        <button type="button" class="filter-chip" data-proj-scope="selected" aria-pressed="false">
+          Selected ({{ selected_projs }})
+        </button>
+        {%- endif -%}
+      </div>
 
-    <li{% if link.highlight %} class="publication-highlight"{% endif %}>
-      <div class="pub-row">
-        <!-- 项目图片和缩略图 -->
-        <div class="col-sm-3 abbr" style="position: relative;padding-right: 15px;padding-left: 15px;">
-          {% if link.image %}
-          <img src="{{ link.image }}" class="teaser img-fluid z-depth-1">
-          {% endif %}
+      {%- if proj_categories.size > 0 -%}
+      <div class="filter-divider" aria-hidden="true"></div>
+      <div class="filter-group">
+        <button type="button" class="filter-chip is-active" data-proj-category="all" aria-pressed="true">
+          All Categories
+        </button>
+        {%- for cat in proj_categories -%}
+          {%- if cat != "" -%}
+          <button type="button" class="filter-chip" data-proj-category="{{ cat | escape }}" aria-pressed="false">
+            {{ cat }}
+          </button>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      {%- endif -%}
+    </div>
+
+    <div class="filter-status">
+      <span class="filter-status__count" data-proj-count aria-live="polite">
+        Showing {{ total_projs }} of {{ total_projs }} projects
+      </span>
+      <button type="button" class="filter-status__reset" data-proj-reset hidden>
+        Reset filters
+      </button>
+    </div>
+  </div>
+
+  <ol class="entry-list" data-proj-list>
+    {%- for link in projs -%}
+    {%- assign is_selected = link.selected | default: link.highlight -%}
+    {%- assign proj_slug = link.id | default: forloop.index | append: "" | slugify -%}
+    {%- assign site_url = link.website | default: link.links.website -%}
+    {%- assign code_url = link.code | default: link.links.github -%}
+    {%- assign pdf_url = "" -%}
+    {%- if link.pdf and link.pdf != "" -%}
+      {%- if link.pdf contains "://" -%}
+        {%- assign pdf_url = link.pdf -%}
+      {%- else -%}
+        {%- assign pdf_url = link.pdf | remove_first: "./" | relative_url -%}
+      {%- endif -%}
+    {%- endif -%}
+    {%- assign problem_url = "" -%}
+    {%- if link.problem_pdf and link.problem_pdf != "" -%}
+      {%- if link.problem_pdf contains "://" -%}
+        {%- assign problem_url = link.problem_pdf -%}
+      {%- else -%}
+        {%- assign problem_url = link.problem_pdf | remove_first: "./" | relative_url -%}
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- assign title_url = pdf_url -%}
+    {%- if title_url == "" and site_url and site_url != "" -%}{%- assign title_url = site_url -%}{%- endif -%}
+    {%- if title_url == "" and code_url and code_url != "" -%}{%- assign title_url = code_url -%}{%- endif -%}
+    {%- if title_url == "" and link.video_url and link.video_url != "" -%}{%- assign title_url = link.video_url -%}{%- endif -%}
+    {%- if title_url == "" and problem_url != "" -%}{%- assign title_url = problem_url -%}{%- endif -%}
+
+    {%- assign media_type = link.media_type | default: "image" -%}
+    {%- assign img_src = "" -%}
+    {%- if link.image and link.image != "" -%}
+      {%- assign img_src = link.image | remove_first: "./" | relative_url -%}
+    {%- endif -%}
+    {%- assign mp4_src = "" -%}
+    {%- if link.video_mp4 and link.video_mp4 != "" -%}
+      {%- assign mp4_src = link.video_mp4 | remove_first: "./" | relative_url -%}
+    {%- endif -%}
+    {%- assign webm_src = "" -%}
+    {%- if link.video_webm and link.video_webm != "" -%}
+      {%- assign webm_src = link.video_webm | remove_first: "./" | relative_url -%}
+    {%- endif -%}
+    {%- assign display_year = link.time | default: link.year -%}
+
+    <li
+      id="proj-{{ proj_slug }}"
+      class="entry-card{% if is_selected %} entry-card--highlight{% endif %}"
+      data-proj-item
+      data-selected="{% if is_selected %}true{% else %}false{% endif %}"
+      data-category="{{ link.category | default: '' | escape }}">
+      <div class="entry-card__grid">
+        <div class="entry-card__media">
+          {%- if media_type == "video" and (mp4_src != "" or webm_src != "") -%}
+          <div class="media-frame media-frame--video">
+            <video
+              class="media-frame__media"
+              muted
+              loop
+              playsinline
+              preload="none"
+              {% if img_src != "" %}poster="{{ img_src }}"{% endif %}
+              width="{{ link.width | default: 800 }}"
+              height="{{ link.height | default: 450 }}"
+              data-autoplay-video
+              aria-label="Demonstration video for {{ link.title | escape }}">
+              {%- if webm_src != "" -%}
+              <source src="{{ webm_src }}" type="video/webm">
+              {%- endif -%}
+              {%- if mp4_src != "" -%}
+              <source src="{{ mp4_src }}" type="video/mp4">
+              {%- endif -%}
+            </video>
+            <button
+              type="button"
+              class="media-play-toggle"
+              data-video-toggle
+              aria-label="Pause video for {{ link.title | escape }}"
+              aria-pressed="false"
+              title="Pause / Play animation">
+              <svg class="icon-svg icon-svg--pause" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false">
+                <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+              </svg>
+              <svg class="icon-svg icon-svg--play" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false">
+                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+              </svg>
+            </button>
+            {%- if display_year and display_year != "" -%}
+            <span class="venue-badge">{{ display_year }}</span>
+            {%- endif -%}
+          </div>
+          {%- elsif img_src != "" -%}
+          <div class="media-frame">
+            <button
+              type="button"
+              class="media-frame__zoom"
+              data-lightbox-src="{{ img_src }}"
+              data-lightbox-caption="{{ link.title | escape }}"
+              data-lightbox-meta="{% if link.category %}{{ link.category | escape }}{% if display_year %} · {{ display_year }}{% endif %}{% elsif display_year %}{{ display_year }}{% endif %}"
+              aria-label="Enlarge preview for {{ link.title | escape }}">
+              <img
+                class="media-frame__media"
+                src="{{ img_src }}"
+                alt="Preview image for {{ link.title | escape }}"
+                width="{{ link.width | default: 800 }}"
+                height="{{ link.height | default: 500 }}"
+                loading="lazy"
+                decoding="async">
+              <span class="media-frame__zoom-hint" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  <line x1="11" y1="8" x2="11" y2="14"></line>
+                  <line x1="8" y1="11" x2="14" y2="11"></line>
+                </svg>
+              </span>
+            </button>
+            {%- if display_year and display_year != "" -%}
+            <span class="venue-badge">{{ display_year }}</span>
+            {%- endif -%}
+          </div>
+          {%- endif -%}
         </div>
 
-        <!-- 项目信息 -->
-        <div class="col-sm-9" style="position: relative;padding-right: 15px;padding-left: 20px;">
-          <!-- 项目标题 -->
-          <div class="title">
-            <a href="{{ link.pdf }}">{{ link.title }}</a>
+        <div class="entry-card__body">
+          <h3 class="entry-card__title">
+            {%- if title_url != "" -%}
+            <a href="{{ title_url }}" target="_blank" rel="noopener noreferrer">{{ link.title }}</a>
+            {%- else -%}
+            <span>{{ link.title }}</span>
+            {%- endif -%}
+          </h3>
+
+          {%- if link.category or link.role -%}
+          <div class="entry-card__meta">
+            {%- if link.category and link.category != "" -%}
+            <span class="meta-pill">{{ link.category }}</span>
+            {%- endif -%}
+            {%- if link.role and link.role != "" -%}
+            <span class="meta-pill meta-pill--role">{{ link.role }}</span>
+            {%- endif -%}
           </div>
+          {%- endif -%}
 
-          <!-- 作者部分 -->
-          <div class="author">
-            {% assign team_leader = false %}
-            {% assign joint_author = false %}
-            
-            {% for author in link.authors %}
-              {% if author.url %}
-                <a href="{{ author.url }}" target="_blank">{{ author.name }}</a>
-              {% else %}
-                {{ author.name }}
-              {% endif %}
+          {%- if link.authors and link.authors != "" -%}
+          <p class="entry-card__authors">
+            {%- if link.authors.first -%}
+              {%- for author in link.authors -%}
+                {%- assign a_name = author.name | default: author | remove: "<strong>" | remove: "</strong>" -%}
+                {%- if a_name contains self_name -%}
+                  <strong class="author-self">{{ a_name }}</strong>
+                {%- else -%}
+                  {{ a_name }}
+                {%- endif -%}
+                {%- unless forloop.last -%}, {% endunless -%}
+              {%- endfor -%}
+            {%- else -%}
+              {%- assign clean_p_authors = link.authors | remove: "<strong>" | remove: "</strong>" -%}
+              {%- assign p_author_items = clean_p_authors | split: ", " -%}
+              {%- for person in p_author_items -%}
+                {%- if person contains self_name -%}
+                  <strong class="author-self">{{ person }}</strong>
+                {%- else -%}
+                  {{ person }}
+                {%- endif -%}
+                {%- unless forloop.last -%}, {% endunless -%}
+              {%- endfor -%}
+            {%- endif -%}
+          </p>
+          {%- endif -%}
 
-              {% if author.mark %}
-                {{ author.mark }}
-              {% endif %}
-              
-              {% if forloop.last == false %}, {% endif %}
-              
-              <!-- 检查是否是Team Leader或Joint Author -->
-              {% if author.role == "Team Leader" %}
-                {% assign team_leader = true %}
-              {% endif %}
-              {% if author.role == "Joint Author" %}
-                {% assign joint_author = true %}
-              {% endif %}
-            {% endfor %}
-            
-            <!-- 显示Team Leader和Joint Author标记 -->
-            {% if team_leader %}
-              <strong> (†Team Leader)</strong>
-            {% endif %}
-            {% if joint_author %}
-              <strong> (*Joint Author)</strong>
-            {% endif %}
+          {%- if link.competition and link.competition != "" -%}
+          <p class="entry-card__detail"><strong>Competition:</strong> {{ link.competition }}</p>
+          {%- endif -%}
+
+          {%- if link.award and link.award != "" -%}
+          <div class="entry-card__awards">
+            {%- for aw in link.award -%}
+              {%- if aw != "" -%}
+              <span class="award-tag">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true" focusable="false">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                {{ aw }}
+              </span>
+              {%- endif -%}
+            {%- endfor -%}
           </div>
+          {%- endif -%}
 
-          <!-- 会议信息 -->
-          <div class="periodical">
-            <em>{{ link.conference }}</em>
+          {%- if link.overview and link.overview != "" -%}
+          <p class="entry-card__overview">{{ link.overview }}</p>
+          {%- endif -%}
+
+          {%- if link.notes and link.notes != "" -%}
+          <div class="entry-card__notes">
+            {%- for note in link.notes -%}
+              {%- if note != "" -%}
+              <span class="note-tag">{{ note | strip_html }}</span>
+              {%- endif -%}
+            {%- endfor -%}
           </div>
+          {%- endif -%}
 
-          <!-- 时间 -->
-          {% if link.time %}
-          <div class="time" style="margin-top: 5px;">
-            <strong>Time:</strong> {{ link.time }}
+          {%- if link.video_url or site_url or code_url or pdf_url != "" or problem_url != "" or link.patent -%}
+          <div class="entry-links">
+            {%- if link.video_url and link.video_url != "" -%}
+            <a href="{{ link.video_url }}" class="pill-btn pill-btn--video" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true" focusable="false">
+                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+              </svg>
+              Video
+            </a>
+            {%- endif -%}
+
+            {%- if site_url and site_url != "" -%}
+            <a href="{{ site_url }}" class="pill-btn" target="_blank" rel="noopener noreferrer">Website</a>
+            {%- endif -%}
+
+            {%- if code_url and code_url != "" -%}
+            <a href="{{ code_url }}" class="pill-btn" target="_blank" rel="noopener noreferrer">Code</a>
+            {%- endif -%}
+
+            {%- if pdf_url != "" -%}
+            <a href="{{ pdf_url }}" class="pill-btn" target="_blank" rel="noopener noreferrer">Document</a>
+            {%- endif -%}
+
+            {%- if problem_url != "" -%}
+            <a href="{{ problem_url }}" class="pill-btn" target="_blank" rel="noopener noreferrer">Problem Statement</a>
+            {%- endif -%}
+
+            {%- if link.patent and link.patent != "" -%}
+            <a href="{{ link.patent }}" class="pill-btn" target="_blank" rel="noopener noreferrer">Patent</a>
+            {%- endif -%}
           </div>
-          {% endif %}
-
-          <!-- 比赛信息 -->
-          {% if link.competition %}
-          <div class="competition" style="margin-top: 5px;">
-            <strong>Competition:</strong> {{ link.competition }}
-          </div>
-          {% endif %}
-
-          <!-- 奖项信息 -->
-          {% if link.award %}
-          <div class="award" style="margin-top: 5px;">
-            <strong>Award:</strong> {{ link.award }}
-          </div>
-          {% endif %}
-
-          <!-- 概述 -->
-          {% if link.overview %}
-          <div class="overview" style="margin-top: 5px;">
-            <strong>Overview:</strong> {{ link.overview }}
-          </div>
-          {% endif %}
-
-          <!-- 专利链接 -->
-          {% if link.patent %}
-          <a href="{{ link.patent }}" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">Patent</a>
-          {% endif %}
-
-          <!-- 其他相关链接 -->
-          <div class="links">
-            {% if link.code %}
-            <a href="{{ link.code }}" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">Code</a>
-            {% endif %}
-            {% if link.page %}
-            <a href="{{ link.page }}" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">Project Page</a>
-            {% endif %}
-            {% if link.bibtex %}
-            <a href="{{ link.bibtex }}" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">BibTex</a>
-            {% endif %}
-
-            <!-- Website 和 Github 链接 -->
-            {% if link.links.website %}
-            <a href="{{ link.links.website }}" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">Website</a>
-            {% endif %}
-            {% if link.links.github %}
-            <a href="{{ link.links.github }}" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">Github</a>
-            {% endif %}
-
-            <!-- Notes 部分，支持多行显示 -->
-            {% if link.notes %}
-            <div class="notes" style="margin-top: 5px;">
-              {% for note in link.notes %}
-              <strong> <i style="color:#e74d3c">{{ note }}</i></strong><br>
-              {% endfor %}
-            </div>
-            {% endif %}
-
-            <!-- 其他信息 -->
-            {% if link.others %}
-            {{ link.others }}
-            {% endif %}
-          </div>
+          {%- endif -%}
         </div>
       </div>
     </li>
-
-    <br>
-
-    {% endfor %}
-
+    {%- endfor -%}
   </ol>
-</div>
+
+  <div class="empty-state" data-proj-empty hidden>
+    <p>No projects match the current filter combination.</p>
+    <button type="button" class="pill-btn" data-proj-reset>Show all projects</button>
+  </div>
+</section>

@@ -2,79 +2,138 @@
   "use strict";
 
   var carousels = document.querySelectorAll("[data-life-carousel]");
-  var autoScrollInterval = 5000;
+  var AUTO_SCROLL_INTERVAL = 5000;
 
   if (!carousels.length) {
     return;
   }
 
-  carousels.forEach(function (carousel) {
+  carousels.forEach(function (carousel, instanceIndex) {
     var viewport = carousel.querySelector("[data-life-carousel-viewport]");
-    var track = carousel.querySelector(".life-carousel__track");
-    var previousButton = carousel.querySelector("[data-life-carousel-prev]");
+    var track = carousel.querySelector("[data-life-carousel-track]");
+    var prevButton = carousel.querySelector("[data-life-carousel-prev]");
     var nextButton = carousel.querySelector("[data-life-carousel-next]");
+    var toggleButton = carousel.querySelector("[data-life-carousel-toggle]");
     var scrollbar = carousel.querySelector("[data-life-carousel-scrollbar]");
+    var rangeLabel = carousel.querySelector("[data-life-carousel-range-label]");
     var positionLabel = carousel.querySelector("[data-life-carousel-position]");
-    var items = track ? track.querySelectorAll(".life-carousel__item") : [];
-    var images = track ? track.querySelectorAll(".life-carousel__image") : [];
-    var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    var autoScrollTimer = null;
-    var isHovered = false;
-    var isFocused = false;
-    var isPointerDown = false;
+    var liveRegion = carousel.querySelector("[data-life-carousel-live]");
+    var items = track ? Array.prototype.slice.call(track.querySelectorAll("[data-life-carousel-item]")) : [];
+    var images = track ? Array.prototype.slice.call(track.querySelectorAll(".life-carousel__image")) : [];
+    var triggers = track ? Array.prototype.slice.call(track.querySelectorAll("[data-gallery-item]")) : [];
 
-    if (!viewport || !track || !previousButton || !nextButton) {
+    if (!viewport || !track || !items.length) {
       return;
     }
 
-    function prefersReducedMotion() {
-      return motionQuery.matches;
+    // Bind unique range label <-> input id per carousel instance (supports multi-instance)
+    if (scrollbar && rangeLabel) {
+      var rangeId = "life-carousel-range-" + instanceIndex;
+      scrollbar.id = rangeId;
+      rangeLabel.setAttribute("for", rangeId);
     }
 
-    function getStep() {
-      var firstItem = track.querySelector(".life-carousel__item");
-      var trackStyles;
-      var gap;
+    var motionQuery = typeof window.matchMedia === "function"
+      ? window.matchMedia("(prefers-reduced-motion: reduce)")
+      : { matches: false };
 
-      if (!firstItem) {
-        return viewport.clientWidth;
-      }
+    var autoScrollTimer = null;
+    var pointerReleaseTimer = null;
+    var scrollRaf = null;
+    var resizeRaf = null;
+    var isHovered = false;
+    var isFocused = false;
+    var isPointerDown = false;
+    var isScrubbing = false;
+    var isLightboxOpen = false;
+    var userPaused = Boolean(motionQuery.matches);
 
-      trackStyles = window.getComputedStyle(track);
-      gap = parseFloat(trackStyles.columnGap || trackStyles.gap) || 0;
-      return firstItem.getBoundingClientRect().width + gap;
+    function prefersReducedMotion() {
+      return Boolean(motionQuery.matches);
     }
 
     function getMaxScroll() {
       return Math.max(0, viewport.scrollWidth - viewport.clientWidth);
     }
 
-    function getWidestAspectRatio() {
-      var widestAspectRatio = 0;
+    function getActiveIndex() {
+      var maximum = getMaxScroll();
+      var current = viewport.scrollLeft;
 
-      images.forEach(function (image) {
-        var imageWidth = image.naturalWidth;
-        var imageHeight = image.naturalHeight;
+      if (maximum <= 1) {
+        return 0;
+      }
 
-        if (imageWidth && imageHeight) {
-          widestAspectRatio = Math.max(widestAspectRatio, imageWidth / imageHeight);
+      if (current >= maximum - 2) {
+        return items.length - 1;
+      }
+
+      var closestIndex = 0;
+      var smallestDelta = Infinity;
+
+      for (var i = 0; i < items.length; i++) {
+        var delta = Math.abs(items[i].offsetLeft - current);
+        if (delta < smallestDelta) {
+          smallestDelta = delta;
+          closestIndex = i;
         }
-      });
+      }
 
-      return widestAspectRatio || (16 / 9);
+      return closestIndex;
     }
 
-    function updateImageHeight() {
-      var trackStyles = window.getComputedStyle(track);
-      var gap = parseFloat(trackStyles.columnGap || trackStyles.gap) || 0;
-      var isMobile = window.matchMedia("(max-width: 640px)").matches;
-      var visibleItems = isMobile ? 1 : 1.2;
-      var gapCount = visibleItems > 1 ? 1 : 0;
-      var availableWidth = Math.max(1, viewport.clientWidth - (gap * gapCount));
-      var referenceHeight = availableWidth / (visibleItems * getWidestAspectRatio());
-      var imageHeight = Math.max(180, Math.min(referenceHeight, 320));
+    function syncToggleUi() {
+      if (!toggleButton) {
+        return;
+      }
+      var effectivelyPaused = userPaused || prefersReducedMotion();
+      toggleButton.setAttribute("aria-pressed", effectivelyPaused ? "true" : "false");
+      toggleButton.setAttribute(
+        "aria-label",
+        effectivelyPaused ? "Resume automatic slideshow" : "Pause automatic slideshow"
+      );
+      toggleButton.title = effectivelyPaused ? "Resume slideshow" : "Pause slideshow";
+    }
 
-      track.style.setProperty("--life-carousel-image-height", imageHeight + "px");
+    function updateCounterOnly() {
+      var activeIndex = getActiveIndex();
+      var displayIndex = activeIndex + 1;
+
+      if (positionLabel) {
+        positionLabel.textContent = displayIndex + " / " + items.length;
+      }
+
+      if (scrollbar) {
+        scrollbar.setAttribute("aria-valuetext", "Photo " + displayIndex + " of " + items.length);
+      }
+    }
+
+    function updateProgress() {
+      var maximum = getMaxScroll();
+      var progress = maximum > 0 ? Math.min(1, Math.max(0, viewport.scrollLeft / maximum)) : 0;
+
+      if (scrollbar && !isScrubbing) {
+        scrollbar.value = String(Math.round(progress * 1000));
+      }
+
+      updateCounterOnly();
+    }
+
+    function announceCurrent(index) {
+      if (!liveRegion) {
+        return;
+      }
+      var item = items[index];
+      var timeEl = item ? item.querySelector("time") : null;
+      var descEl = item ? item.querySelector("figcaption p") : null;
+      var text = "Photo " + (index + 1) + " of " + items.length;
+      if (timeEl && timeEl.textContent) {
+        text += ", " + timeEl.textContent.trim();
+      }
+      if (descEl && descEl.textContent) {
+        text += ": " + descEl.textContent.trim();
+      }
+      liveRegion.textContent = text;
     }
 
     function scrollToPosition(position) {
@@ -84,39 +143,51 @@
       });
     }
 
-    function updateProgress() {
-      var maximum = getMaxScroll();
-      var progress = maximum > 0 ? viewport.scrollLeft / maximum : 0;
-      var firstItem = Math.min(
-        items.length,
-        Math.round(progress * Math.max(items.length - 1, 0)) + 1
-      );
-
-      if (scrollbar) {
-        scrollbar.value = String(Math.round(progress * 1000));
-      }
-
-      if (positionLabel && items.length) {
-        positionLabel.textContent = firstItem + " / " + items.length;
-      }
-    }
-
-    function move(direction) {
+    // Index-based stepping works reliably across mixed portrait & widescreen photos
+    function move(direction, shouldAnnounce) {
       var maximum = getMaxScroll();
       var current = viewport.scrollLeft;
-      var target;
+      var targetIndex = 0;
+      var targetLeft = 0;
 
       if (maximum <= 1) {
         return;
       }
 
       if (direction > 0) {
-        target = current >= maximum - 1 ? 0 : Math.min(current + getStep(), maximum);
+        if (current >= maximum - 2) {
+          targetIndex = 0;
+          targetLeft = 0;
+        } else {
+          targetIndex = items.length - 1;
+          for (var i = 0; i < items.length; i++) {
+            if (items[i].offsetLeft > current + 4) {
+              targetIndex = i;
+              break;
+            }
+          }
+          targetLeft = Math.min(items[targetIndex].offsetLeft, maximum);
+        }
       } else {
-        target = current <= 1 ? maximum : Math.max(current - getStep(), 0);
+        if (current <= 2) {
+          targetIndex = items.length - 1;
+          targetLeft = maximum;
+        } else {
+          targetIndex = 0;
+          for (var j = items.length - 1; j >= 0; j--) {
+            if (items[j].offsetLeft < current - 4) {
+              targetIndex = j;
+              break;
+            }
+          }
+          targetLeft = Math.max(0, items[targetIndex].offsetLeft);
+        }
       }
 
-      scrollToPosition(target);
+      scrollToPosition(targetLeft);
+      if (shouldAnnounce) {
+        announceCurrent(targetIndex);
+      }
     }
 
     function stopAutoScroll() {
@@ -127,66 +198,127 @@
     }
 
     function canAutoScroll() {
-      return !prefersReducedMotion() &&
+      return !userPaused &&
+        !prefersReducedMotion() &&
         !isHovered &&
         !isFocused &&
         !isPointerDown &&
+        !isScrubbing &&
+        !isLightboxOpen &&
         !document.hidden &&
         getMaxScroll() > 1;
     }
 
     function updateAutoScroll() {
       stopAutoScroll();
+      syncToggleUi();
 
       if (canAutoScroll()) {
         autoScrollTimer = window.setInterval(function () {
           if (canAutoScroll()) {
-            move(1);
+            move(1, false);
           } else {
             stopAutoScroll();
           }
-        }, autoScrollInterval);
+        }, AUTO_SCROLL_INTERVAL);
       }
     }
 
-    previousButton.addEventListener("click", function () {
-      move(-1);
-      updateAutoScroll();
-    });
-
-    nextButton.addEventListener("click", function () {
-      move(1);
-      updateAutoScroll();
-    });
-
-    if (scrollbar) {
-      scrollbar.addEventListener("input", function () {
-        var maximum = getMaxScroll();
-        var percentage = Number(scrollbar.value) / 1000;
-
-        scrollToPosition(maximum * percentage);
-        updateProgress();
+    if (prevButton) {
+      prevButton.addEventListener("click", function () {
+        move(-1, true);
+        updateAutoScroll();
       });
     }
 
+    if (nextButton) {
+      nextButton.addEventListener("click", function () {
+        move(1, true);
+        updateAutoScroll();
+      });
+    }
+
+    if (toggleButton) {
+      toggleButton.addEventListener("click", function () {
+        userPaused = !userPaused;
+        updateAutoScroll();
+        if (liveRegion) {
+          liveRegion.textContent = userPaused ? "Slideshow paused" : "Slideshow resumed";
+        }
+      });
+    }
+
+    // Smooth, jitter-free range scrubbing
+    if (scrollbar) {
+      function startScrub() {
+        isScrubbing = true;
+        viewport.classList.add("is-scrubbing");
+        updateAutoScroll();
+      }
+
+      function endScrub() {
+        if (!isScrubbing) {
+          return;
+        }
+        isScrubbing = false;
+        viewport.classList.remove("is-scrubbing");
+        updateProgress();
+        updateAutoScroll();
+      }
+
+      scrollbar.addEventListener("pointerdown", startScrub);
+      scrollbar.addEventListener("touchstart", startScrub, { passive: true });
+      scrollbar.addEventListener("input", function () {
+        var maximum = getMaxScroll();
+        var percentage = Number(scrollbar.value) / 1000;
+        if (!isScrubbing) {
+          viewport.classList.add("is-scrubbing");
+        }
+        viewport.scrollLeft = maximum * percentage;
+        updateCounterOnly();
+      });
+      scrollbar.addEventListener("change", endScrub);
+      scrollbar.addEventListener("pointerup", endScrub);
+      scrollbar.addEventListener("pointercancel", endScrub);
+      scrollbar.addEventListener("blur", endScrub);
+    }
+
+    // Keyboard navigation: ArrowLeft, ArrowRight, Home, End
     viewport.addEventListener("keydown", function (event) {
       if (event.key === "ArrowLeft") {
         event.preventDefault();
-        move(-1);
+        move(-1, true);
+        updateAutoScroll();
       } else if (event.key === "ArrowRight") {
         event.preventDefault();
-        move(1);
+        move(1, true);
+        updateAutoScroll();
+      } else if (event.key === "Home") {
+        event.preventDefault();
+        scrollToPosition(0);
+        announceCurrent(0);
+        updateAutoScroll();
+      } else if (event.key === "End") {
+        event.preventDefault();
+        scrollToPosition(getMaxScroll());
+        announceCurrent(items.length - 1);
+        updateAutoScroll();
       }
     });
 
-    carousel.addEventListener("mouseenter", function () {
-      isHovered = true;
-      updateAutoScroll();
+    // Hover & focus pause (ignore synthetic hover from coarse touch pointers)
+    carousel.addEventListener("pointerenter", function (event) {
+      if (event.pointerType === "mouse") {
+        isHovered = true;
+        updateAutoScroll();
+      }
     });
 
-    carousel.addEventListener("mouseleave", function () {
-      isHovered = false;
-      updateAutoScroll();
+    carousel.addEventListener("pointerleave", function (event) {
+      if (event.pointerType === "mouse") {
+        isHovered = false;
+        updateAutoScroll();
+      }
     });
 
     carousel.addEventListener("focusin", function () {
@@ -202,41 +334,112 @@
     });
 
     viewport.addEventListener("pointerdown", function () {
+      if (pointerReleaseTimer) {
+        window.clearTimeout(pointerReleaseTimer);
+        pointerReleaseTimer = null;
+      }
       isPointerDown = true;
       updateAutoScroll();
     });
 
-    function releasePointer() {
-      isPointerDown = false;
+    function releasePointer(delayMs) {
+      if (!isPointerDown) {
+        return;
+      }
+      if (pointerReleaseTimer) {
+        window.clearTimeout(pointerReleaseTimer);
+      }
+      // Small grace delay on pointercancel so touch inertia finishes smoothly
+      pointerReleaseTimer = window.setTimeout(function () {
+        isPointerDown = false;
+        pointerReleaseTimer = null;
+        updateAutoScroll();
+      }, delayMs || 0);
+    }
+
+    window.addEventListener("pointerup", function () {
+      releasePointer(0);
+    });
+    window.addEventListener("pointercancel", function () {
+      releasePointer(700);
+    });
+
+    // Throttled scroll & resize updates via rAF
+    viewport.addEventListener("scroll", function () {
+      if (scrollRaf !== null) {
+        return;
+      }
+      scrollRaf = window.requestAnimationFrame(function () {
+        scrollRaf = null;
+        updateProgress();
+      });
+    }, { passive: true });
+
+    window.addEventListener("resize", function () {
+      if (resizeRaf !== null) {
+        return;
+      }
+      resizeRaf = window.requestAnimationFrame(function () {
+        resizeRaf = null;
+        updateProgress();
+        updateAutoScroll();
+      });
+    });
+
+    // Handle both cached (already complete) and lazily loaded images
+    function onImageReady() {
+      updateProgress();
       updateAutoScroll();
     }
 
-    window.addEventListener("pointerup", releasePointer);
-    window.addEventListener("pointercancel", releasePointer);
+    images.forEach(function (img) {
+      if (img.complete && img.naturalWidth > 0) {
+        return;
+      }
+      img.addEventListener("load", onImageReady);
+    });
 
-    viewport.addEventListener("scroll", updateProgress, { passive: true });
+    // Gallery Lightbox integration (via window.SiteLightbox exposed by site.js)
+    var galleryEntries = triggers.map(function (btn) {
+      return {
+        src: btn.getAttribute("data-gallery-src") || "",
+        meta: btn.getAttribute("data-gallery-date") || "",
+        caption: btn.getAttribute("data-gallery-caption") || ""
+      };
+    });
 
-    images.forEach(function (image) {
-      image.addEventListener("load", function () {
-        updateImageHeight();
-        updateProgress();
+    triggers.forEach(function (btn, idx) {
+      btn.addEventListener("click", function () {
+        if (!window.SiteLightbox || !galleryEntries.length) {
+          return;
+        }
+        isLightboxOpen = true;
+        updateAutoScroll();
+        window.SiteLightbox.openGallery(galleryEntries, idx, function () {
+          isLightboxOpen = false;
+          updateAutoScroll();
+        });
       });
     });
 
     document.addEventListener("visibilitychange", updateAutoScroll);
-    window.addEventListener("resize", function () {
-      updateImageHeight();
-      updateProgress();
-      updateAutoScroll();
-    });
 
     if (typeof motionQuery.addEventListener === "function") {
-      motionQuery.addEventListener("change", updateAutoScroll);
+      motionQuery.addEventListener("change", function () {
+        if (prefersReducedMotion()) {
+          userPaused = true;
+        }
+        updateAutoScroll();
+      });
     } else if (typeof motionQuery.addListener === "function") {
-      motionQuery.addListener(updateAutoScroll);
+      motionQuery.addListener(function () {
+        if (prefersReducedMotion()) {
+          userPaused = true;
+        }
+        updateAutoScroll();
+      });
     }
 
-    updateImageHeight();
     updateProgress();
     updateAutoScroll();
   });

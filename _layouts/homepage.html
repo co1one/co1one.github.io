@@ -1,162 +1,369 @@
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: "en-US" }}">
+<html lang="{{ site.lang | default: 'en-US' }}">
   <head>
-    <title>{{ site.title }} | {{site.affiliation}}</title>
-
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="{{ site.description }}">
+    <title>{{ site.title }}{% if site.affiliation %} | {{ site.affiliation }}{% endif %}</title>
+
+    {% seo title=false %}
+
     {% if site.keywords %}
-    <meta name="keywords" content="{{ site.keywords }}">
-    {% endif %}
-    {% if site.canonical %}
-    <link rel="canonical" href="{{ site.canonical }}"/>
+    <meta name="keywords" content="{{ site.keywords | escape }}">
     {% endif %}
 
-    <link rel="icon" media="(prefers-color-scheme:dark)" href="{{ site.favicon_dark }}" type="image/png" />
-    <link rel="icon" media="(prefers-color-scheme:light)" href="{{ site.favicon }}" type="image/png" />
-    <script src="./assets/js/favicon-switcher.js" type="application/javascript"></script>
+    {%- assign favicon_ico_url = site.favicon_ico | default: 'assets/img/info/favicon.ico' | remove_first: './' | relative_url -%}
+    {%- assign favicon_png_url = site.favicon | default: 'assets/img/info/favicon-32x32.png' | remove_first: './' | relative_url -%}
+    {%- assign apple_icon_url = site.apple_touch_icon | default: 'assets/img/info/apple-touch-icon.png' | remove_first: './' | relative_url -%}
+    <link rel="icon" href="{{ favicon_ico_url }}" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ favicon_png_url }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ apple_icon_url }}">
 
-    <link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css integrity="sha256-uFVgMKfistnJAfoCUQigIl+JfUaP47GrRKjf6CTPVmw=" crossorigin=anonymous>
-    <link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.min.css integrity="sha256-+N4/V/SbAFiW1MPBCXnfnP9QSN3+Keu+NlB+0ev/YKQ=" crossorigin=anonymous>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&family=Ubuntu+Mono:wght@400;700&display=swap">
 
-    {% if site.font == "Sans Serif" %}
-    <link rel="stylesheet" href="./assets/css/font_sans_serif.css">
-    {% else %}
-    <link rel="stylesheet" href="./assets/css/font.css">
-    {% endif %}
-    {% if site.auto_dark_mode %}
-    <link rel="stylesheet" href="./assets/css/style.css">
-    <link rel="stylesheet" href="./assets/css/publications.css">
-    {% else %}
-    <link rel="stylesheet" href="./assets/css/style-no-dark-mode.css">
-    <link rel="stylesheet" href="./assets/css/publications-no-dark-mode.css">
-    {% endif %}
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 
+    {%- assign avatar_clean = site.avatar | default: 'assets/img/info/avatar.webp' | remove_first: './' -%}
+    {%- assign avatar_url = avatar_clean | relative_url -%}
+    {%- assign site_base = site.url | default: 'https://co1one.github.io' -%}
+    {%- capture same_as_raw -%}
+      {%- if site.google_scholar -%}{{ site.google_scholar }}||{%- endif -%}
+      {%- if site.github_link -%}{{ site.github_link }}||{%- endif -%}
+      {%- if site.twitter -%}{{ site.twitter }}||{%- endif -%}
+      {%- if site.linkedin -%}{{ site.linkedin }}||{%- endif -%}
+    {%- endcapture -%}
+    {%- assign same_as_list = same_as_raw | split: '||' -%}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": {{ site.title | jsonify }},
+      {% if site.position %}"jobTitle": {{ site.position | jsonify }},{% endif %}
+      {% if site.affiliation %}"affiliation": {
+        "@type": "Organization",
+        "name": {{ site.affiliation | jsonify }}{% if site.affiliation_link %},
+        "url": {{ site.affiliation_link | jsonify }}{% endif %}
+      },{% endif %}
+      "url": {{ site_base | append: '/' | jsonify }},
+      "image": {{ site_base | append: avatar_url | jsonify }},
+      {% if site.description %}"description": {{ site.description | jsonify }},{% endif %}
+      "knowsAbout": ["Embodied AI", "Dexterous Manipulation", "Robotics", "Vision-Language-Action Models", "Humanoid Robots"],
+      "sameAs": [
+        {%- assign first_same = true -%}
+        {%- for item in same_as_list -%}
+          {%- if item != '' -%}
+            {%- unless first_same -%},{%- endunless -%}
+            {{ item | jsonify }}
+            {%- assign first_same = false -%}
+          {%- endif -%}
+        {%- endfor -%}
+      ]
+    }
+    </script>
   </head>
   <body>
-    <div class="wrapper">
-      <header>
-        
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <nav class="mobile-nav" aria-label="Section navigation">
+      <div class="mobile-nav__inner">
+        <a class="mobile-nav__brand" href="#top">{{ site.title }}</a>
+        <ul class="mobile-nav__list" data-mobile-toc-list>
+          <li><a href="#about-me" data-toc-link="about-me">About</a></li>
+          <li><a href="#moments" data-toc-link="moments">Moments</a></li>
+          <li><a href="#openings" data-toc-link="openings">Openings</a></li>
+          <li><a href="#publications" data-toc-link="publications">Publications</a></li>
+          <li><a href="#projects" data-toc-link="projects">Projects</a></li>
+          <li><a href="#experience" data-toc-link="experience">Experience</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div id="top" class="site-wrapper">
+      <header class="site-sidebar">
         {% if site.avatar %}
-        <a class="image avatar"><img src="{{ site.avatar }}" alt="avatar" /></a>
+        <div class="sidebar-avatar">
+          <img
+            src="{{ avatar_url }}"
+            alt="Portrait of {{ site.title | escape }}"
+            width="{{ site.avatar_width | default: 480 }}"
+            height="{{ site.avatar_height | default: 640 }}"
+            fetchpriority="high"
+            decoding="async">
+        </div>
         {% endif %}
 
-        <h1>{{ site.title }}</h1>
+        <h1 class="sidebar-name">{{ site.title }}</h1>
 
         {% if site.position %}
-        <position style="font-size:1.10rem;">{{ site.position }}</position>
-        <br>
+        <p class="sidebar-position">{{ site.position }}</p>
         {% endif %}
+
         {% if site.affiliation %}
-        <a href="{{ site.affiliation_link }}" rel="noopener"><autocolor>{{ site.affiliation }}</autocolor></a>
-        <br>
+          {% if site.affiliation_link %}
+          <p class="sidebar-affiliation">
+            <a href="{{ site.affiliation_link }}" target="_blank" rel="noopener noreferrer">{{ site.affiliation }}</a>
+          </p>
+          {% else %}
+          <p class="sidebar-affiliation">{{ site.affiliation }}</p>
+          {% endif %}
         {% endif %}
-        {% if site.wechat %}
-        <div class="wechat-contact">
-          <span>WeChat: {{ site.wechat }}</span>
-          <a class="wechat-contact__qr"
-             href="{{ '/assets/img/info/vx_qrcode.jpg' | relative_url }}"
-             target="_blank"
-             rel="noopener noreferrer"
-             title="Open WeChat QR code">
-            <img src="{{ '/assets/img/info/vx_qrcode.jpg' | relative_url }}"
-                 alt="WeChat QR code"
-                 loading="lazy"
-                 decoding="async">
+
+        <div class="sidebar-contact">
+          {% if site.wechat %}
+          {%- assign qr_clean = site.wechat_qr | default: 'assets/img/info/vx_qrcode.webp' | remove_first: './' -%}
+          {%- assign qr_url = qr_clean | relative_url -%}
+          <div class="wechat-contact">
+            <span class="wechat-contact__label">WeChat: <span class="wechat-contact__id">{{ site.wechat }}</span></span>
+            <button
+              type="button"
+              class="wechat-contact__qr"
+              data-wechat-open
+              data-wechat-id="{{ site.wechat | escape }}"
+              data-wechat-src="{{ qr_url }}"
+              aria-label="Open enlarged WeChat QR code"
+              title="Click to enlarge WeChat QR code">
+              <img
+                src="{{ qr_url }}"
+                alt="WeChat QR code thumbnail"
+                width="{{ site.wechat_qr_width | default: 334 }}"
+                height="{{ site.wechat_qr_height | default: 420 }}"
+                loading="lazy"
+                decoding="async">
+            </button>
+          </div>
+          {% endif %}
+
+          {% if site.email or site.email2 %}
+          <div class="email-list">
+            {% if site.email %}
+            <div class="email-row">
+              <span class="email-text">{{ site.email }}</span>
+              <button
+                type="button"
+                class="icon-copy-btn"
+                data-copy-email="{{ site.email | escape }}"
+                aria-label="Copy primary email address"
+                title="Copy email">
+                <svg class="icon-svg icon-svg--copy" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <svg class="icon-svg icon-svg--check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </button>
+            </div>
+            {% endif %}
+
+            {% if site.email2 %}
+            <div class="email-row">
+              <span class="email-text">{{ site.email2 }}</span>
+              <button
+                type="button"
+                class="icon-copy-btn"
+                data-copy-email="{{ site.email2 | escape }}"
+                aria-label="Copy secondary email address"
+                title="Copy email">
+                <svg class="icon-svg icon-svg--copy" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <svg class="icon-svg icon-svg--check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </button>
+            </div>
+            {% endif %}
+          </div>
+          {% endif %}
+        </div>
+
+        <div class="social-icons" aria-label="Academic and social profiles">
+          {% if site.google_scholar %}
+          <a href="{{ site.google_scholar }}" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false">
+              <path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm0 13.72L5.5 13.2V17c0 2.21 2.91 4 6.5 4s6.5-1.79 6.5-4v-3.8L12 16.72z"/>
+            </svg>
           </a>
+          {% endif %}
+
+          {% if site.cv_link %}
+          <a href="{{ site.cv_link | remove_first: './' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="Curriculum Vitae" title="Curriculum Vitae">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="8" y1="13" x2="16" y2="13"></line>
+              <line x1="8" y1="17" x2="13" y2="17"></line>
+            </svg>
+          </a>
+          {% endif %}
+
+          {% if site.github_link %}
+          <a href="{{ site.github_link }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false">
+              <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.11.79-.25.79-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.06.79 2.13v3.16c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+            </svg>
+          </a>
+          {% endif %}
+
+          {% if site.linkedin %}
+          <a href="{{ site.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true" focusable="false">
+              <path d="M4.98 3.5A2.48 2.48 0 1 1 5 8.46 2.48 2.48 0 0 1 4.98 3.5zM3 9h4v12H3V9zm7 0h3.83v1.64h.05c.53-1.01 1.84-2.08 3.79-2.08 4.05 0 4.8 2.67 4.8 6.14V21h-4v-5.58c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94V21h-4V9z"/>
+            </svg>
+          </a>
+          {% endif %}
+
+          {% if site.twitter %}
+          <a href="{{ site.twitter }}" target="_blank" rel="noopener noreferrer" aria-label="X (formerly Twitter)" title="X (formerly Twitter)">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+          {% endif %}
         </div>
-        {% endif %}
-        {% if site.email %}
-        <email>{{ site.email }}</email><br>
-        <email>{{ site.email2 }}</email>
-        {% endif %}
 
-        <br>
-        <br>
-        <div class="social-icons">
-        {% if site.google_scholar %}
-        <a style="margin: 0 5px 0 0" href="{{ site.google_scholar }}">
-          <i class="ai ai-google-scholar" style="font-size:1.2rem"></i>
-        </a>  
-        {% endif %}
-
-        {% if site.cv_link %}
-        <a style="margin: 0 5px 0 0" href="{{ site.cv_link }}">
-          <i class="ai ai-cv" style="font-size:1.3rem;"></i>
-        </a>
-        {% endif %}
-
-        {% if site.github_link %}
-        <a style="margin: 0 5px 0 0" href="{{ site.github_link }}">
-          <i class="fab fa-github"></i>
-        </a>
-        {% endif %}
-
-        {% if site.linkedin %}
-        <a style="margin: 0 5px 0 0" href="{{ site.linkedin }}">
-          <i class="fab fa-linkedin"></i>
-        </a>
-        {% endif %}
-
-        {% if site.twitter %}
-        <a style="margin: 0 0 0 0" href="{{ site.twitter }}">
-          <i class="fab fa-twitter"></i>
-        </a>
-        {% endif %}
-        </div>
-        <br>
-
+        <nav class="sidebar-toc" aria-label="On this page">
+          <ul class="sidebar-toc__list">
+            <li><a href="#about-me" data-toc-link="about-me">About Me</a></li>
+            <li><a href="#moments" data-toc-link="moments">Moments</a></li>
+            <li><a href="#openings" data-toc-link="openings">Openings</a></li>
+            <li><a href="#publications" data-toc-link="publications">Publications</a></li>
+            <li><a href="#projects" data-toc-link="projects">Projects</a></li>
+            <li><a href="#experience" data-toc-link="experience">Experience</a></li>
+          </ul>
+        </nav>
       </header>
-      <section>
 
-      {{ content }}
+      <main id="main-content" class="site-main">
+        {{ content }}
 
-      <!-- 添加 Experience 模块 -->
-      <!-- {% if site.experience.enabled %}
-      <section id="experience">
-        <h2>{{ site.experience.title }}</h2>
-        {% include experience.md %}
-      </section>
-      {% endif %} -->
-
-      <!-- Visitor Map -->
-      <div id="visitor-map" class="visitor-map" role="group" aria-label="Visitor statistics">
-        <div class="visitor-map__widget">
-          <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=CC8tH9p3WgZx0Hm3j9sFwT1RfUzHqljQhdXzjzUfAQo&cl=ffffff&w=a"></script>
-          <noscript>
-            <a href="https://mapmyvisitors.com/web/1c8ke" title="Visit tracker">
-              <img src="https://mapmyvisitors.com/map.png?d=CC8tH9p3WgZx0Hm3j9sFwT1RfUzHqljQhdXzjzUfAQo&cl=ffffff" alt="Visitor map">
+        <section id="visitor-map" class="visitor-map" aria-label="Visitor statistics">
+          <div
+            class="visitor-map__widget"
+            data-visitor-map
+            data-map-src="https://mapmyvisitors.com/map.js?d=CC8tH9p3WgZx0Hm3j9sFwT1RfUzHqljQhdXzjzUfAQo&cl=ffffff&w=a"
+            data-map-fallback-img="https://mapmyvisitors.com/map.png?d=CC8tH9p3WgZx0Hm3j9sFwT1RfUzHqljQhdXzjzUfAQo&cl=ffffff"
+            data-map-fallback-url="https://mapmyvisitors.com/web/1c8ke">
+            <p class="visitor-map__placeholder">Visitor map loads as you scroll here.</p>
+            <noscript>
+              <a href="https://mapmyvisitors.com/web/1c8ke" title="Visit tracker" target="_blank" rel="noopener noreferrer">
+                <img src="https://mapmyvisitors.com/map.png?d=CC8tH9p3WgZx0Hm3j9sFwT1RfUzHqljQhdXzjzUfAQo&cl=ffffff" alt="Visitor location map" width="300" height="150" loading="lazy" decoding="async">
+              </a>
+            </noscript>
+          </div>
+          <div class="visitor-map__stats">
+            <a href="https://mapmyvisitors.com/web/1c8ke" target="_blank" rel="noopener noreferrer">
+              View detailed visitor statistics
             </a>
-          </noscript>
+          </div>
+        </section>
+
+        <footer class="site-footer">
+          {% if site.enable_footnote %}
+          <p class="site-footer__credit">
+            Powered by Jekyll and <a href="https://github.com/yaoyao-liu/minimal-light" target="_blank" rel="noopener noreferrer">Minimal Light</a> theme. Thanks for stopping by!
+          </p>
+          {% endif %}
+          <p class="site-footer__updated">Last updated: {{ site.time | date: "%Y-%m" }}</p>
+        </footer>
+      </main>
+    </div>
+
+    <button
+      type="button"
+      class="back-to-top"
+      data-back-to-top
+      aria-label="Back to top"
+      title="Back to top">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+
+    <dialog id="site-lightbox" class="modal-dialog modal-dialog--lightbox" aria-labelledby="lightbox-caption" data-lightbox>
+      <div class="modal-dialog__panel">
+        <div class="modal-dialog__header">
+          <span class="modal-dialog__meta" data-lightbox-meta></span>
+          <div class="modal-dialog__header-actions">
+            <span class="modal-dialog__counter" data-lightbox-counter hidden></span>
+            <button type="button" class="modal-dialog__close" data-lightbox-close aria-label="Close preview">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
         </div>
-        <div class="visitor-map__stats">
-          <a href="https://mapmyvisitors.com/web/1c8ke" target="_blank" rel="noopener noreferrer">
-            View detailed visitor statistics
-          </a>
+
+        <div class="modal-dialog__stage">
+          <button type="button" class="modal-dialog__nav modal-dialog__nav--prev" data-lightbox-prev aria-label="Previous image" hidden>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+
+          <img class="modal-dialog__image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" data-lightbox-img>
+
+          <button type="button" class="modal-dialog__nav modal-dialog__nav--next" data-lightbox-next aria-label="Next image" hidden>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <p id="lightbox-caption" class="modal-dialog__caption" data-lightbox-caption></p>
+      </div>
+    </dialog>
+
+    {% if site.wechat %}
+    <dialog id="wechat-modal" class="modal-dialog modal-dialog--wechat" aria-labelledby="wechat-modal-title" data-wechat-modal>
+      <div class="modal-dialog__panel">
+        <div class="modal-dialog__header">
+          <h3 id="wechat-modal-title" class="modal-dialog__title">WeChat Contact</h3>
+          <button type="button" class="modal-dialog__close" data-wechat-close aria-label="Close WeChat QR code">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="wechat-modal__body">
+          <img
+            class="wechat-modal__qr"
+            src="{{ site.wechat_qr | default: 'assets/img/info/vx_qrcode.webp' | remove_first: './' | relative_url }}"
+            alt="WeChat QR code for {{ site.title | escape }}"
+            width="{{ site.wechat_qr_width | default: 334 }}"
+            height="{{ site.wechat_qr_height | default: 420 }}"
+            loading="lazy"
+            decoding="async"
+            data-wechat-modal-img>
+          <div class="wechat-modal__id-row">
+            <span class="wechat-modal__id">WeChat ID: <code>{{ site.wechat }}</code></span>
+            <button
+              type="button"
+              class="pill-btn pill-btn--copy"
+              data-copy-text="{{ site.wechat | escape }}"
+              aria-label="Copy WeChat ID">
+              <svg class="icon-svg icon-svg--copy" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <svg class="icon-svg icon-svg--check" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span data-copy-label>Copy ID</span>
+            </button>
+          </div>
         </div>
       </div>
-
-      {% if site.enable_footnote %}
-      <p><small>Powered by Jekyll and <a href="https://github.com/yaoyao-liu/minimal-light" target="_blank" rel="noopener">Minimal Light</a> theme.<br>Thanks for stopping by! 😊</small></p>
-      {% endif %}
-
-      </section>
-      <footer>
-        
-      </footer>
-    </div>
-    <script src="{{ "/assets/js/scale.fix.js" | relative_url }}"></script>
-    {% if site.google_analytics %}
-    <script>
-      (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-      (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-      m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-      })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-      ga('create', '{{ site.google_analytics }}', 'auto');
-      ga('send', 'pageview');
-    </script>
+    </dialog>
     {% endif %}
+
+    <div class="sr-only" aria-live="polite" aria-atomic="true" data-live-announcer></div>
+
+    <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+    <script src="{{ '/assets/js/life-carousel.js' | relative_url }}" defer></script>
   </body>
 </html>
