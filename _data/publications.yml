@@ -8,6 +8,7 @@ main:
     selected: true
     topics:
       - "Dexterous Manipulation"
+    award: "Spotlight Talk at RSS 2026 @ 4th Dexterous Manipulation · RSS 2026 @ RoboData"
     pdf: "https://arxiv.org/pdf/2606.06033"
     page: "https://research.beingbeyond.com/realdexumi"
     media_type: "image"
@@ -234,7 +235,7 @@ main:
     conference_short: "IEEE RA-L 2026"
     selected: false
     topics:
-      - "Whole-Body & Humanoid"
+      - "Whole-Body"
       - "Dexterous Manipulation"
     pdf: "https://arxiv.org/pdf/2510.11258"
     page: "https://beingbeyond.github.io/DemoHLM/"
@@ -361,7 +362,9 @@ main:
     conference_short: "ICRA 2025"
     selected: true
     topics:
-      - "Whole-Body & Humanoid"
+      - "Whole-Body"
+    notes:
+      - "CN Patent CN119369391A (Published Jan 2025, Galbot)"
     pdf: "https://arxiv.org/pdf/2411.06782"
     page: "https://quadwbg.github.io/"
     code: "https://github.com/javokhirajabov/quadwbg"
@@ -413,7 +416,6 @@ main:
     selected: false
     topics:
       - "Mobile & Navigation"
-      - "Dexterous Manipulation"
     pdf: "https://arxiv.org/pdf/2309.15459"
     page: "https://pku-epic.github.io/GAMMA/"
     code: "https://github.com/user432/gamma"

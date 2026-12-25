@@ -217,6 +217,16 @@
           </div>
           {%- endif -%}
 
+          {%- if link.notes and link.notes != "" -%}
+          <div class="entry-card__notes">
+            {%- for note in link.notes -%}
+              {%- if note != "" -%}
+              <span class="note-tag">{{ note | strip_html }}</span>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          {%- endif -%}
+
           {%- if link.topics and link.topics.size > 0 -%}
           <div class="entry-card__tags" aria-label="Topics">
             {%- for tp in link.topics -%}

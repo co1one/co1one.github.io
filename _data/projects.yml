@@ -86,6 +86,25 @@ main:
     width: 800
     height: 450
 
+  - id: galbot-quadwbg
+    title: "Quadrupedal Whole-Body Grasping System (Galbot)"
+    category: "Embodied Hardware"
+    year: 2025
+    time: "2024 - 2025"
+    selected: false
+    authors: "He Wang, Jilong Wang, Javokhirbek Rajabov, Chaoyi Xu, Yiming Zheng"
+    overview: "Deployed a generalizable quadrupedal whole-body grasping system (QuadWBG) at Galbot, integrating a 5D whole-body locomotion controller, Generalized Oriented Reachability Map (GORM) planning, and real-time grasping perception for autonomous floor-to-shelf pick-and-place."
+    website: "https://quadwbg.github.io/"
+    code: "https://github.com/javokhirajabov/quadwbg"
+    notes:
+      - "CN Patent CN119369391A · App. No. 202411516827.8 (Published Jan 2025, Galbot)"
+    media_type: "video"
+    image: "/assets/video/galbot_quadwbg_poster.webp"
+    video_mp4: "/assets/video/galbot_quadwbg.mp4"
+    video_webm: "/assets/video/galbot_quadwbg.webm"
+    width: 800
+    height: 450
+
   - id: simulately
     title: "Simulately: Handy information and resources for physics simulators for robot learning research"
     category: "Open-Source"
