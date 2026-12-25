@@ -1,0 +1,77 @@
+main:
+
+  - org: "BeingBeyond"
+    org_url: "https://beingbeyond.com/"
+    logo: "/assets/img/info/beingbeyond.webp"
+    logo_width: 360
+    logo_height: 263
+    period: "2025.05 – Present"
+    topic: "Manipulation"
+    advisors:
+      - name: "Haoqi Yuan"
+        url: "https://yhqpkueecs.github.io/"
+      - name: "Zongqing Lu"
+        url: "https://z0ngqing.github.io/"
+
+  - org: "BAAI"
+    org_url: "https://www.baai.ac.cn/"
+    logo: "/assets/img/info/baai.webp"
+    logo_width: 188
+    logo_height: 188
+    period: "2025.02 – 2025.05"
+    topic: "Manipulation"
+    advisors:
+      - name: "Börje F. Karlsson"
+        url: "https://tellarin.com/borje/"
+      - name: "Zongqing Lu"
+        url: "https://z0ngqing.github.io/"
+
+  - org: "Galbot"
+    org_url: "https://www.galbot.com/"
+    logo: "/assets/img/info/galbot.webp"
+    logo_width: 360
+    logo_height: 202
+    period: "2023.10 – 2025.02"
+    topic: "RL and Manipulation"
+    advisors:
+      - name: "Jaylon Wang"
+        url: "https://42jaylonw.github.io/"
+      - name: "He Wang"
+        url: "https://hughw19.github.io/"
+
+  - org: "PKU (EPIC Lab)"
+    org_url: "https://hughw19.github.io/"
+    logo: "/assets/img/info/PKU.webp"
+    logo_width: 360
+    logo_height: 360
+    period: "2023.07 – 2023.10"
+    topic: "3DV"
+    advisors:
+      - name: "Jiazhao Zhang"
+        url: "https://jzhzhang.github.io/"
+      - name: "He Wang"
+        url: "https://hughw19.github.io/"
+
+  - org: "BAAI"
+    org_url: "https://www.baai.ac.cn/"
+    logo: "/assets/img/info/baai.webp"
+    logo_width: 188
+    logo_height: 188
+    period: "2023.06 – 2023.07"
+    topic: "LLM Agent"
+    advisors:
+      - name: "Börje F. Karlsson"
+        url: "https://tellarin.com/borje/"
+
+  - org: "BAAI"
+    org_url: "https://www.baai.ac.cn/"
+    logo: "/assets/img/info/baai.webp"
+    logo_width: 188
+    logo_height: 188
+    period: "2022.10 – 2023.06"
+    topic: "EMG"
+    advisors:
+      - name: "Siwei Dong"
+        url: "https://ieeexplore.ieee.org/author/37085440868"
+      - name: "Yemin Shi"
+        url: "http://scholar.pku.edu.cn/shiyemin"

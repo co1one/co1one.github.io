@@ -1,70 +1,71 @@
-# Basic Information 
-title: Chaoyi Xu
-position: PhD student
-affiliation: Peking University
-wechat: 13915930090
-email: 305882771 (at) qq.com
-email2: chaoyi0027 (at) gmail.com
+# Basic Information
+title: "Chaoyi Xu"
+position: "PhD student"
+affiliation: "Peking University"
+affiliation_link: "https://www.pku.edu.cn/"
+wechat: "13915930090"
+wechat_qr: "/assets/img/info/vx_qrcode.webp"
+wechat_qr_width: 334
+wechat_qr_height: 420
+email: "305882771 (at) qq.com"
+email2: "chaoyi0027 (at) gmail.com"
 
 # Search Engine Optimization (SEO)
-# The following information is used to improve the website traffic from search engines, e.g., Google.
-keywords: Chaoyi, mobile manipulation, robotics, phd, student
-description: Chaoyi is a researcher working in robotics.
-canonical: #https://minimal-light-theme.yliu.me/
+lang: "en-US"
+url: "https://co1one.github.io"
+baseurl: ""
+canonical: "https://co1one.github.io/"
+author: "Chaoyi Xu"
+keywords: "Chaoyi Xu, Peking University, embodied AI, dexterous manipulation, robotics, VLA, humanoid"
+description: "Chaoyi Xu is a PhD student at Peking University researching embodied AI, dexterous manipulation, vision-language-action models, and robotics."
 
-# Links 
-# If you don't need one of them, you may delete the corresponding line.
-google_scholar: https://scholar.google.com/citations?user=kdb-0RYAAAAJ&hl=en&oi=sra
-cv_link: #assets/files/curriculum_vitae.pdf
-github_link: https://github.com/co1one
-linkedin: #https://www.linkedin.com/
-twitter: https://x.com/chaoyi0027
+# Profile Links
+google_scholar: "https://scholar.google.com/citations?user=kdb-0RYAAAAJ&hl=en&oi=sra"
+github_link: "https://github.com/co1one"
+twitter: "https://x.com/chaoyi0027"
 
-# Images (e.g., your profile picture and your website's favicon) 
-# "favicon" and "favicon_dark" are used for the light and dark modes, respectively. 
-avatar: ./assets/img/info/avatar.png
-favicon: ./assets/img/info/favicon.png
-favicon_dark: ./assets/img/info/favicon-dark.png
+social:
+  name: "Chaoyi Xu"
+  links:
+    - "https://scholar.google.com/citations?user=kdb-0RYAAAAJ&hl=en&oi=sra"
+    - "https://github.com/co1one"
+    - "https://x.com/chaoyi0027"
 
-# Footnote
-# You may use the option to disable the footnote, "Powered by Jekyll and Minimal Light theme."
+# Images & Icons
+avatar: "/assets/img/info/avatar.webp"
+avatar_width: 480
+avatar_height: 640
+favicon: "/assets/img/info/favicon-32x32.png"
+favicon_ico: "/assets/img/info/favicon.ico"
+apple_touch_icon: "/assets/img/info/apple-touch-icon.png"
+
+# Display Settings
 enable_footnote: true
-
-# Auto Dark Mode
-# You may use the option to disable the automatic dark theme
 auto_dark_mode: false
+font: "Serif"
 
-# Font
-# You can use this option to choose between Serif or Sans Serif fonts.
-font: "Serif" # or "Sans Serif"
+# Plugins (GitHub Pages whitelisted)
+plugins:
+  - jekyll-sitemap
+  - jekyll-seo-tag
 
-#
+# Build & Asset Pipeline
+sass:
+  style: compressed
 
-# Experience
-experience:
-  title: "Experience"
-  enabled: true
-
-# Use this project as a remote theme for GitHub Pages
-# See the guide here: https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/adding-a-theme-to-your-github-pages-site-using-jekyll
-#remote_theme: yaoyao-liu/minimal-light
-#theme: "./_theme"
 theme: null
-include:
-  - _theme
 
-
-# The following files will be removed from the generated website.
 exclude:
   - Gemfile
   - Gemfile.lock
   - README.md
-  - README_zh_Hans.md
-  - README_zh_Hant.md
-  - README_de.md
   - LICENSE
-  - minimal-light.gemspec
-  - html_source_file/
   - vendor
+  - .bundle
+  - .idea
+  - cache
+  - _theme
+  - html_source_file
+  - assets/img/trash
 
 github: [metadata]

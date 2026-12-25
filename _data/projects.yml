@@ -1,142 +1,153 @@
 main:
 
-  - title: "BeingBeyond U1"
-    time: 2026
-    overview: I built RealDexUMI to collect more dexterous manipulation data and enable zero-gap transfer across different robot bodies using the U1 end-effector.
-    image: ./assets/img/projects/dexumi.gif
-    notes: "<a href='https://www.youtube.com/watch?v=CkSxiHJFJw8' target='_blank'>Watch full video on YouTube</a>"
-    highlight: true
+  - id: beingbeyond-u1
+    title: "BeingBeyond U1"
+    category: "Embodied Hardware"
+    year: 2026
+    time: "2026"
+    selected: true
+    overview: "Built RealDexUMI to collect dexterous manipulation data and enable zero-gap transfer across different robot bodies using the U1 end-effector."
+    video_url: "https://www.youtube.com/watch?v=CkSxiHJFJw8"
+    media_type: "video"
+    image: "/assets/video/dexumi_poster.webp"
+    video_mp4: "/assets/video/dexumi.mp4"
+    video_webm: "/assets/video/dexumi.webm"
+    width: 800
+    height: 450
 
-  - title: "BeingBeyond D1"
-    time: 2025
-    overview: I built the world’s first desktop robotic system combining dexterous hand, robotic arm, and active vision — built for seamless integration with advanced embodied AI algorithms.
-    image: ./assets/img/projects/d1_teleop.gif
-    notes: "<a href='https://youtu.be/XRCcJAU84yA' target='_blank'>Watch full video on YouTube</a>"
-    highlight: true
+  - id: beingbeyond-d1
+    title: "BeingBeyond D1"
+    category: "Embodied Hardware"
+    year: 2025
+    time: "2025"
+    selected: true
+    overview: "Built the world's first desktop robotic system combining a dexterous hand, robotic arm, and active vision, designed for seamless integration with advanced embodied AI algorithms."
+    video_url: "https://www.youtube.com/watch?v=XRCcJAU84yA"
+    media_type: "video"
+    image: "/assets/video/d1_teleop_poster.webp"
+    video_mp4: "/assets/video/d1_teleop.mp4"
+    video_webm: "/assets/video/d1_teleop.webm"
+    width: 240
+    height: 134
 
-  - title: "Teleoperation with Unitree G1"
-    time: 2025
-    overview: Built a full-body humanoid teleoperation system by integrating the Homie exoskeleton with a custom 2-DOF head. The system enables real-time mapping of human upper-body motion to a humanoid robot, supporting head-aligned visual feedback and intuitive control.
-    image: ./assets/img/projects/g1_teleop2.gif
+  - id: teleop-unitree-g1
+    title: "Teleoperation with Unitree G1"
+    category: "Teleoperation"
+    year: 2025
+    time: "2025"
+    selected: false
+    overview: "Built a full-body humanoid teleoperation system by integrating the Homie exoskeleton with a custom 2-DOF head. The system enables real-time mapping of human upper-body motion to a humanoid robot, supporting head-aligned visual feedback and intuitive control."
+    media_type: "video"
+    image: "/assets/video/g1_teleop2_poster.webp"
+    video_mp4: "/assets/video/g1_teleop2.mp4"
+    video_webm: "/assets/video/g1_teleop2.webm"
+    width: 800
+    height: 450
+
+  - id: palbot
+    title: "PalBot, your best pal!"
+    category: "Embodied Hardware"
+    year: 2025
+    time: "2025"
+    selected: true
+    overview: "Built in one week during a hackathon, this is my first fully self-developed desktop dual-arm companion robot. It supports grasping, navigation, visual tracking, and a full speech pipeline (ASR & TTS), powered by an emotionally aware agent framework."
+    media_type: "video"
+    image: "/assets/video/palbot_poster.webp"
+    video_mp4: "/assets/video/palbot.mp4"
+    video_webm: "/assets/video/palbot.webm"
+    width: 800
+    height: 450
+
+  - id: teleop-gello
+    title: "Teleoperation with GELLO"
+    category: "Teleoperation"
+    year: 2025
+    time: "2025"
+    selected: false
+    overview: "A reproduction of the open-source GELLO project for real-time teleoperation of the Franka robot. The system ensures sim-to-real synchronization, enabling real-time collision and safety monitoring in simulation before execution in the real world."
+    media_type: "video"
+    image: "/assets/video/teleop_gello_poster.webp"
+    video_mp4: "/assets/video/teleop_gello.mp4"
+    video_webm: "/assets/video/teleop_gello.webm"
+    width: 800
+    height: 450
+
+  - id: teleop-smartphone
+    title: "Teleoperation with Smartphone"
+    category: "Teleoperation"
+    year: 2025
+    time: "2025"
+    selected: false
+    overview: "A teleoperation system leveraging smartphone sensor signals. Motion sensors control the end-effector's orientation, while on-screen buttons manage translation, enabling an intuitive control experience."
+    media_type: "video"
+    image: "/assets/video/teleop_smartphone_poster.webp"
+    video_mp4: "/assets/video/teleop_smartphone.mp4"
+    video_webm: "/assets/video/teleop_smartphone.webm"
+    width: 800
+    height: 450
+
+  - id: simulately
+    title: "Simulately: Handy information and resources for physics simulators for robot learning research"
+    category: "Open-Source"
+    year: 2023
+    time: "2023"
+    selected: false
+    authors: "Haoran Geng, Yuyang Li, Yuzhe Qin, Ran Gong, Wensi Ai, Yuanpei Chen, Puhao Li, Junfeng Ni, Zhou Xian, Songlin Wei, Yang You, Yufei Ding, Jialiang Zhang, Chaoyi Xu"
+    overview: "An open-source knowledge hub gathering practical references on robotics and physics simulators for cutting-edge robot learning research."
+    website: "https://simulately.wiki/"
+    code: "https://github.com/geng-haoran/Simulately"
     notes:
+      - "Open-source Project"
+      - "Selected into CMU 16-831"
+    media_type: "image"
+    image: "/assets/img/projects/simulately.webp"
+    width: 1280
+    height: 720
 
-  - title: "PalBot, your best pal!"
-    time: 2025
-    overview: Built in just one week during a hackathon, this is my first fully self-developed desktop dual-arm companion robot. It supports grasping, navigation, visual tracking, and a full speech pipeline (ASR & TTS), powered by an emotionally aware agent framework.
-    image: ./assets/img/projects/palbot.gif
-    notes:
-    highlight: true
+  - id: silent-speech-interface
+    title: "Silent Speech Interface"
+    category: "Competition & Earlier"
+    year: 2022
+    time: "2022"
+    selected: false
+    authors: "Yemin Shi, Siwei Dong, Yu Shu, Wenhao Huang, Chaoyi Xu"
+    overview: "A facial EMG signal acquisition device designed for ALS patients to capture muscle activity during speech and an algorithm to reconstruct speech from EMG signals."
+    patent: "https://xueshu.baidu.com/usercenter/paper/show?paperid=130f02q0bb460v509w1j0gg0ft239769&site=xueshu_se"
+    media_type: "image"
+    image: "/assets/img/projects/emg2.webp"
+    width: 1058
+    height: 595
 
-  - title: "Teleoperation with GELLO"
-    time: 2025
-    overview: A reproduction of the open-source GELLO project for real-time teleoperation of the Franka robot. The system ensures sim-to-real synchronization, enabling real-time collision and safety monitoring in simulation before execution in the real world.
-    image: ./assets/img/projects/teleop_gello.gif
-    notes:
+  - id: medicine-delivery-robot
+    title: "Autonomous Medicine Delivery Robot"
+    category: "Competition & Earlier"
+    year: 2021
+    time: "2021"
+    selected: false
+    authors: "Chaoyi Xu, Yihang Ma, Jintao Jiang"
+    role: "Team Leader"
+    competition: "Jiangsu Division of 2021 National College Students Electronic Design Competition of TI Cup"
+    award: "First Prize"
+    overview: "An autonomous robot with visual line tracking, ward number recognition, load detection, and automatic round-trip navigation for medicine delivery between hospital pharmacy and wards."
+    problem_pdf: "/assets/files/nuedc_2021.pdf"
+    media_type: "image"
+    image: "/assets/img/projects/tiny_car.webp"
+    width: 1058
+    height: 595
 
-  - title: "Teleoperation with Smartphone"
-    time: 2025
-    overview: A teleoperation system leveraging smartphone sensor signals. Motion sensors control the end-effector's orientation, while on-screen buttons manage translation, enabling an intuitive control experience.
-    image: ./assets/img/projects/teleop_smartphone.gif
-    notes:
-
-  - title: "Simulately: Handy information and resources for physics simulators for robot learning research"
-    authors:
-      - name: Haoran Geng
-      - name: Yuyang Li
-      - name: Yuzhe Qin
-      - name: Ran Gong
-      - name: Wensi Ai
-      - name: Yuanpei Chen
-      - name: Puhao Li
-      - name: Junfeng Ni
-      - name: Zhou Xian
-      - name: Songlin Wei
-      - name: Yang You
-      - name: Yufei Ding
-      - name: Jialiang Zhang
-      - name: <strong>Chaoyi Xu</strong>
-    time: 2023
-    pdf: https://simulately.wiki/
-    overview: Simulately is a project where we gather useful information of robotics & physics simulators for cutting-edge robot learning research.
-    image: ./assets/img/projects/simulately.png
-#    links:
-#      website: https://simulately.wiki/
-#      github: https://github.com/geng-haoran/Simulately
-    notes:
-      - Open-source Project
-      - Selected into CMU 16-831
-
-
-  - title: "Silent Speech Interface"
-    authors:
-      - name: Yemin Shi
-        url:
-      - name: Siwei Dong
-        url:
-      - name: Yu Shu
-        url:
-      - name: Wenhao Huang
-        url:
-      - name: <strong>Chaoyi Xu</strong>
-        url: https://co1one.github.io/
-    time: 2022
-    project: EMG-based Silent Speech Interface for ALS Patients
-#    patent: https://xueshu.baidu.com/usercenter/paper/show?paperid=130f02q0bb460v509w1j0gg0ft239769&site=xueshu_se
-    pdf: https://xueshu.baidu.com/usercenter/paper/show?paperid=130f02q0bb460v509w1j0gg0ft239769&site=xueshu_se
-    overview: A facial EMG signal acquisition device designed for ALS patients to capture muscle activity during speech and an algorithm to reconstruct speech from EMG signals.
-    image: ./assets/img/projects/emg2.png
-    notes:
-
-  - title: "Autonomous Medicine Delivery Robot"
-    authors:
-      - name: <strong>Chaoyi Xu†</strong>
-        url: https://co1one.github.io/
-        role: Team Leader
-      - name: Yihang Ma
-      - name: Jintao Jiang
-#    time: 2021
-    competition: Jiangsu Division of 2021 National College Students Electronic Design Competition of TI Cup
-    award: First Prize
-    overview: An autonomous robot with visual line tracking, ward number recognition, load detection, and automatic round-trip navigation for medicine delivery between hospital pharmacy and wards.
-    image: ./assets/img/projects/tiny_car.png
-    pdf: ./assets/img/projects/2021.pdf
-    notes:
-
-  - title: "Wireless Motion Sensor Node Design"
-#    authors: <strong>Chaoyi Xu*</strong>, Min Yang, Zhiwei Yuan (*Team Leader)
-    authors:
-      - name: <strong>Chaoyi Xu†</strong>
-        url: https://co1one.github.io/
-        role: Team Leader
-      - name: Min Yang
-      - name: Zhiwei Yuan
-#    time: 2020
-    competition: 2020 Jiangsu TI Cup College Student Electronic Design Competition
-    award: First Prize
-    overview: A wireless motion sensor node using the ADS1292 and LMT70 chips for real-time ECG, temperature, and motion tracking, with low-latency data transmission to mobile devices.
-    image: ./assets/img/projects/ecg2.png
-    pdf: ./assets/img/projects/2020.pdf
-    notes:
-
-
-
-#   - title: test
-#     authors: Yixiao Zhang, Xinyi Li, Huimiao Chen, Alan Yuille, <strong>Yaoyao Liu*</strong>, Zongwei Zhou* (*Corresponding authors)
-#     conference_short: MICCAI
-#     conference: International Conference on Medical Image Computing and Computer-Assisted Intervention <strong>(MICCAI)</strong>, 2023.
-#     pdf: https://arxiv.org/pdf/2306.00988.pdf
-#     code: https://github.com/MrGiovanni/ContinualLearning
-#     bibtex: https://bib.yliu.me/MICCAI23.txt
-#     image: ./assets/img/teaser_example_2.png
-#     notes: Early Accept
-#
-#   - title: "Mnemonics Training: Multi-Class Incremental Learning without Forgetting"
-#     authors: <strong>Yaoyao Liu</strong>, Yuting Su, An-An Liu, Bernt Schiele, Qianru Sun
-#     conference_short: CVPR
-#     conference: IEEE/CVF Conference on Computer Vision and Pattern Recognition <strong>(CVPR)</strong>, 2020.
-#     pdf: https://arxiv.org/pdf/2002.10211.pdf
-#     code: https://github.com/yaoyao-liu/class-incremental-learning/tree/main/mnemonics-training
-#     page: https://class-il.mpi-inf.mpg.de/mnemonics/
-#     bibtex: https://class-il.mpi-inf.mpg.de/mnemonics/
-#     notes: Oral Presentation
-#     image: ./assets/img/teaser_example.png
+  - id: wireless-motion-sensor
+    title: "Wireless Motion Sensor Node Design"
+    category: "Competition & Earlier"
+    year: 2020
+    time: "2020"
+    selected: false
+    authors: "Chaoyi Xu, Min Yang, Zhiwei Yuan"
+    role: "Team Leader"
+    competition: "2020 Jiangsu TI Cup College Student Electronic Design Competition"
+    award: "First Prize"
+    overview: "A wireless motion sensor node using the ADS1292 and LMT70 chips for real-time ECG, temperature, and motion tracking, with low-latency data transmission to mobile devices."
+    problem_pdf: "/assets/files/nuedc_2020.pdf"
+    media_type: "image"
+    image: "/assets/img/projects/ecg2.webp"
+    width: 1058
+    height: 595
