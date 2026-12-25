@@ -52,10 +52,10 @@ bundle exec jekyll serve --host 127.0.0.1 --port 4001 --no-watch
 
 Then open [http://127.0.0.1:4001](http://127.0.0.1:4001).
 
-To verify a clean static build without polluting the workspace:
+To verify a clean static build matching GitHub Pages `--safe` mode:
 
 ```bash
-bundle exec jekyll build --destination /tmp/jekyll-site-preview --disable-disk-cache
+bundle exec jekyll build --safe --destination /tmp/jekyll-site-preview
 ```
 
 ## Content Updates
