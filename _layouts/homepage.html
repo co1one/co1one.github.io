@@ -30,7 +30,7 @@
     {%- capture same_as_raw -%}
       {%- if site.google_scholar -%}{{ site.google_scholar }}||{%- endif -%}
       {%- if site.github_link -%}{{ site.github_link }}||{%- endif -%}
-      {%- if site.twitter -%}{{ site.twitter }}||{%- endif -%}
+      {%- if site.x_link -%}{{ site.x_link }}||{%- endif -%}
       {%- if site.linkedin -%}{{ site.linkedin }}||{%- endif -%}
     {%- endcapture -%}
     {%- assign same_as_list = same_as_raw | split: '||' -%}
@@ -215,8 +215,8 @@
           </a>
           {% endif %}
 
-          {% if site.twitter %}
-          <a href="{{ site.twitter }}" target="_blank" rel="noopener noreferrer" aria-label="X (formerly Twitter)" title="X (formerly Twitter)">
+          {% if site.x_link %}
+          <a href="{{ site.x_link }}" target="_blank" rel="noopener noreferrer" aria-label="X (formerly Twitter)" title="X (formerly Twitter)">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false">
               <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
             </svg>
@@ -304,7 +304,7 @@
             </svg>
           </button>
 
-          <img class="modal-dialog__image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" data-lightbox-img>
+          <img class="modal-dialog__image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" width="1" height="1" data-lightbox-img>
 
           <button type="button" class="modal-dialog__nav modal-dialog__nav--next" data-lightbox-next aria-label="Next image" hidden>
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">

@@ -1,5 +1,6 @@
 ---
 layout: homepage
+title: 'Chaoyi Xu \| Peking University'
 image: /assets/img/info/avatar.webp
 ---
 ## About Me

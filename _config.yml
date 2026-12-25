@@ -15,14 +15,19 @@ lang: "en-US"
 url: "https://co1one.github.io"
 baseurl: ""
 canonical: "https://co1one.github.io/"
-author: "Chaoyi Xu"
+author:
+  name: Chaoyi Xu
+  twitter: chaoyi0027
+twitter:
+  username: chaoyi0027
+  card: summary_large_image
 keywords: "Chaoyi Xu, Peking University, embodied AI, dexterous manipulation, robotics, VLA, humanoid"
 description: "Chaoyi Xu is a PhD student at Peking University researching embodied AI, dexterous manipulation, vision-language-action models, and robotics."
 
 # Profile Links
 google_scholar: "https://scholar.google.com/citations?user=kdb-0RYAAAAJ&hl=en&oi=sra"
 github_link: "https://github.com/co1one"
-twitter: "https://x.com/chaoyi0027"
+x_link: "https://x.com/chaoyi0027"
 
 social:
   name: "Chaoyi Xu"
@@ -41,7 +46,6 @@ apple_touch_icon: "/assets/img/info/apple-touch-icon.png"
 
 # Display Settings
 enable_footnote: true
-auto_dark_mode: false
 font: "Serif"
 
 # Plugins (GitHub Pages whitelisted)
