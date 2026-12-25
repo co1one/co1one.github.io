@@ -39,8 +39,12 @@
 
     var autoScrollTimer = null;
     var pointerReleaseTimer = null;
+    var lockReleaseTimer = null;
     var scrollRaf = null;
     var resizeRaf = null;
+    var currentIndex = 0;
+    var lockedTargetIndex = null;
+    var lockedTargetLeft = null;
     var isHovered = false;
     var isFocused = false;
     var isPointerDown = false;
@@ -56,11 +60,34 @@
       return Math.max(0, viewport.scrollWidth - viewport.clientWidth);
     }
 
-    function getActiveIndex() {
+    // Track-relative anchor (independent of viewport offsetParent or page sidebar offset)
+    function getRawItemOffset(index) {
+      var item = items[index];
+      if (!item || !items[0]) {
+        return 0;
+      }
+      return Math.max(0, item.offsetLeft - items[0].offsetLeft);
+    }
+
+    function getItemAnchor(index) {
+      var maximum = getMaxScroll();
+      return Math.min(maximum, getRawItemOffset(index));
+    }
+
+    function clearTargetLock() {
+      lockedTargetIndex = null;
+      lockedTargetLeft = null;
+      if (lockReleaseTimer !== null) {
+        window.clearTimeout(lockReleaseTimer);
+        lockReleaseTimer = null;
+      }
+    }
+
+    function getClosestIndex() {
       var maximum = getMaxScroll();
       var current = viewport.scrollLeft;
 
-      if (maximum <= 1) {
+      if (maximum <= 1 || current <= 2) {
         return 0;
       }
 
@@ -72,7 +99,7 @@
       var smallestDelta = Infinity;
 
       for (var i = 0; i < items.length; i++) {
-        var delta = Math.abs(items[i].offsetLeft - current);
+        var delta = Math.abs(getItemAnchor(i) - current);
         if (delta < smallestDelta) {
           smallestDelta = delta;
           closestIndex = i;
@@ -95,9 +122,9 @@
       toggleButton.title = effectivelyPaused ? "Resume slideshow" : "Pause slideshow";
     }
 
-    function updateCounterOnly() {
-      var activeIndex = getActiveIndex();
-      var displayIndex = activeIndex + 1;
+    function renderCounter(index) {
+      var clamped = Math.max(0, Math.min(items.length - 1, index));
+      var displayIndex = clamped + 1;
 
       if (positionLabel) {
         positionLabel.textContent = displayIndex + " / " + items.length;
@@ -108,15 +135,56 @@
       }
     }
 
+    function updateCounterOnly() {
+      if (lockedTargetIndex !== null) {
+        currentIndex = lockedTargetIndex;
+        renderCounter(currentIndex);
+        return;
+      }
+
+      currentIndex = getClosestIndex();
+      renderCounter(currentIndex);
+    }
+
     function updateProgress() {
       var maximum = getMaxScroll();
-      var progress = maximum > 0 ? Math.min(1, Math.max(0, viewport.scrollLeft / maximum)) : 0;
+      var current = viewport.scrollLeft;
+      var progress = maximum > 0 ? Math.min(1, Math.max(0, current / maximum)) : 0;
 
       if (scrollbar && !isScrubbing) {
         scrollbar.value = String(Math.round(progress * 1000));
       }
 
+      if (lockedTargetIndex !== null && lockedTargetLeft !== null && Math.abs(current - lockedTargetLeft) <= 2) {
+        currentIndex = lockedTargetIndex;
+        clearTargetLock();
+        renderCounter(currentIndex);
+        return;
+      }
+
       updateCounterOnly();
+    }
+
+    function lockTarget(index, targetLeft) {
+      clearTargetLock();
+      lockedTargetIndex = index;
+      lockedTargetLeft = targetLeft;
+
+      // Safety fallback in case browser does not fire scrollend or clamps sub-pixels
+      lockReleaseTimer = window.setTimeout(function () {
+        if (lockedTargetIndex === null) {
+          return;
+        }
+        var target = lockedTargetLeft;
+        var expectedIndex = lockedTargetIndex;
+        clearTargetLock();
+        if (target !== null && Math.abs(viewport.scrollLeft - target) <= 4) {
+          currentIndex = expectedIndex;
+          renderCounter(currentIndex);
+        } else {
+          updateProgress();
+        }
+      }, prefersReducedMotion() ? 80 : 900);
     }
 
     function announceCurrent(index) {
@@ -143,10 +211,25 @@
       });
     }
 
-    // Index-based stepping works reliably across mixed portrait & widescreen photos
+    function goToIndex(index, shouldAnnounce) {
+      var clampedIndex = Math.max(0, Math.min(items.length - 1, index));
+      var targetLeft = clampedIndex === items.length - 1 ? getMaxScroll() : getItemAnchor(clampedIndex);
+
+      currentIndex = clampedIndex;
+      lockTarget(clampedIndex, targetLeft);
+      renderCounter(clampedIndex);
+      scrollToPosition(targetLeft);
+
+      if (shouldAnnounce) {
+        announceCurrent(clampedIndex);
+      }
+    }
+
+    // Track-relative index stepping across mixed portrait & widescreen photos
     function move(direction, shouldAnnounce) {
       var maximum = getMaxScroll();
-      var current = viewport.scrollLeft;
+      var baseScroll = lockedTargetLeft !== null ? lockedTargetLeft : viewport.scrollLeft;
+      var baseIndex = lockedTargetIndex !== null ? lockedTargetIndex : getClosestIndex();
       var targetIndex = 0;
       var targetLeft = 0;
 
@@ -155,36 +238,55 @@
       }
 
       if (direction > 0) {
-        if (current >= maximum - 2) {
+        if (baseScroll >= maximum - 2) {
           targetIndex = 0;
           targetLeft = 0;
-        } else {
-          targetIndex = items.length - 1;
-          for (var i = 0; i < items.length; i++) {
-            if (items[i].offsetLeft > current + 4) {
-              targetIndex = i;
-              break;
-            }
-          }
-          targetLeft = Math.min(items[targetIndex].offsetLeft, maximum);
-        }
-      } else {
-        if (current <= 2) {
+        } else if (baseIndex >= items.length - 1) {
           targetIndex = items.length - 1;
           targetLeft = maximum;
         } else {
-          targetIndex = 0;
-          for (var j = items.length - 1; j >= 0; j--) {
-            if (items[j].offsetLeft < current - 4) {
-              targetIndex = j;
-              break;
-            }
+          var nextIndex = Math.min(items.length - 1, baseIndex + 1);
+          while (nextIndex < items.length - 1 && getItemAnchor(nextIndex) <= baseScroll + 4) {
+            nextIndex += 1;
           }
-          targetLeft = Math.max(0, items[targetIndex].offsetLeft);
+          targetIndex = nextIndex;
+          targetLeft = getItemAnchor(targetIndex);
+
+          if (targetLeft <= baseScroll + 4) {
+            targetIndex = 0;
+            targetLeft = 0;
+          } else if (targetLeft >= maximum - 2) {
+            targetIndex = items.length - 1;
+            targetLeft = maximum;
+          }
+        }
+      } else {
+        if (baseScroll <= 2) {
+          targetIndex = items.length - 1;
+          targetLeft = maximum;
+        } else if (baseIndex <= 0) {
+          targetIndex = 0;
+          targetLeft = 0;
+        } else {
+          var prevIndex = Math.max(0, baseIndex - 1);
+          while (prevIndex > 0 && getItemAnchor(prevIndex) >= baseScroll - 4) {
+            prevIndex -= 1;
+          }
+          targetIndex = prevIndex;
+          targetLeft = getItemAnchor(targetIndex);
+
+          if (targetLeft >= baseScroll - 4) {
+            targetIndex = 0;
+            targetLeft = 0;
+          }
         }
       }
 
+      currentIndex = targetIndex;
+      lockTarget(targetIndex, targetLeft);
+      renderCounter(targetIndex);
       scrollToPosition(targetLeft);
+
       if (shouldAnnounce) {
         announceCurrent(targetIndex);
       }
@@ -251,17 +353,19 @@
     // Smooth, jitter-free range scrubbing
     if (scrollbar) {
       function startScrub() {
+        clearTargetLock();
         isScrubbing = true;
         viewport.classList.add("is-scrubbing");
         updateAutoScroll();
       }
 
       function endScrub() {
-        if (!isScrubbing) {
-          return;
-        }
+        var wasScrubbing = isScrubbing || viewport.classList.contains("is-scrubbing");
         isScrubbing = false;
         viewport.classList.remove("is-scrubbing");
+        if (!wasScrubbing) {
+          return;
+        }
         updateProgress();
         updateAutoScroll();
       }
@@ -269,6 +373,7 @@
       scrollbar.addEventListener("pointerdown", startScrub);
       scrollbar.addEventListener("touchstart", startScrub, { passive: true });
       scrollbar.addEventListener("input", function () {
+        clearTargetLock();
         var maximum = getMaxScroll();
         var percentage = Number(scrollbar.value) / 1000;
         if (!isScrubbing) {
@@ -295,13 +400,11 @@
         updateAutoScroll();
       } else if (event.key === "Home") {
         event.preventDefault();
-        scrollToPosition(0);
-        announceCurrent(0);
+        goToIndex(0, true);
         updateAutoScroll();
       } else if (event.key === "End") {
         event.preventDefault();
-        scrollToPosition(getMaxScroll());
-        announceCurrent(items.length - 1);
+        goToIndex(items.length - 1, true);
         updateAutoScroll();
       }
     });
@@ -334,6 +437,7 @@
     });
 
     viewport.addEventListener("pointerdown", function () {
+      clearTargetLock();
       if (pointerReleaseTimer) {
         window.clearTimeout(pointerReleaseTimer);
         pointerReleaseTimer = null;
@@ -341,6 +445,9 @@
       isPointerDown = true;
       updateAutoScroll();
     });
+
+    viewport.addEventListener("touchstart", clearTargetLock, { passive: true });
+    viewport.addEventListener("wheel", clearTargetLock, { passive: true });
 
     function releasePointer(delayMs) {
       if (!isPointerDown) {
@@ -374,6 +481,20 @@
         updateProgress();
       });
     }, { passive: true });
+
+    viewport.addEventListener("scrollend", function () {
+      if (lockedTargetIndex !== null) {
+        var target = lockedTargetLeft;
+        var expectedIndex = lockedTargetIndex;
+        clearTargetLock();
+        if (target !== null && Math.abs(viewport.scrollLeft - target) <= 4) {
+          currentIndex = expectedIndex;
+          renderCounter(currentIndex);
+          return;
+        }
+      }
+      updateProgress();
+    });
 
     window.addEventListener("resize", function () {
       if (resizeRaf !== null) {
