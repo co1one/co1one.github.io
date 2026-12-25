@@ -93,7 +93,7 @@ main:
     time: "2024 - 2025"
     selected: false
     authors: "He Wang, Jilong Wang, Javokhirbek Rajabov, Chaoyi Xu, Yiming Zheng"
-    overview: "Deployed a generalizable quadrupedal whole-body grasping system (QuadWBG) at Galbot, integrating a 5D whole-body locomotion controller, Generalized Oriented Reachability Map (GORM) planning, and real-time grasping perception for autonomous floor-to-shelf pick-and-place."
+    overview: "Built and deployed QuadWBG at Galbot, a quadrupedal whole-body grasping system for autonomous pick-and-place across diverse heights."
     website: "https://quadwbg.github.io/"
     code: "https://github.com/javokhirajabov/quadwbg"
     patent: "/assets/files/CN119369391A.pdf"
