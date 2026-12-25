@@ -95,7 +95,6 @@ main:
     authors: "He Wang, Jilong Wang, Javokhirbek Rajabov, Chaoyi Xu, Yiming Zheng"
     overview: "Built and deployed QuadWBG at Galbot, a quadrupedal whole-body grasping system for autonomous pick-and-place across diverse heights."
     website: "https://quadwbg.github.io/"
-    code: "https://github.com/javokhirajabov/quadwbg"
     patent: "/assets/files/CN119369391A.pdf"
     notes:
       - "CN Patent CN119369391A · App. No. 202411516827.8 (Published Jan 2025, Galbot)"

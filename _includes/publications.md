@@ -202,16 +202,6 @@
           </p>
           {%- endif -%}
 
-          {%- if link.award and link.award != "" -%}
-          <div class="entry-card__awards">
-            {%- for aw in link.award -%}
-              {%- if aw != "" -%}
-              <span class="award-tag">{{ aw }}</span>
-              {%- endif -%}
-            {%- endfor -%}
-          </div>
-          {%- endif -%}
-
           {%- if link.topics and link.topics.size > 0 -%}
           <div class="entry-card__tags" aria-label="Topics">
             {%- for tp in link.topics -%}
@@ -285,6 +275,33 @@
             </a>
             {%- endif -%}
           </div>
+
+          {%- assign venue_text = "" -%}
+          {%- assign award_text = "" -%}
+          {%- if link.award and link.award != "" -%}
+            {%- if link.award.first -%}
+              {%- assign award_text = link.award | join: " · " | strip -%}
+            {%- else -%}
+              {%- assign award_text = link.award | strip -%}
+            {%- endif -%}
+          {%- endif -%}
+          {%- assign conf_short = link.conference_short | default: "" | strip -%}
+          {%- if award_text != "" -%}
+            {%- if conf_short != "" -%}
+              {%- if award_text contains conf_short -%}
+                {%- assign venue_text = award_text -%}
+              {%- else -%}
+                {%- assign venue_text = conf_short | append: " · " | append: award_text -%}
+              {%- endif -%}
+            {%- else -%}
+              {%- assign venue_text = award_text -%}
+            {%- endif -%}
+          {%- elsif conf_short != "" -%}
+            {%- assign venue_text = conf_short -%}
+          {%- endif -%}
+          {%- if venue_text != "" -%}
+          <p class="pub-venue-note">{{ venue_text }}</p>
+          {%- endif -%}
 
           {%- if link.bibtex and link.bibtex != "" -%}
           <div class="bibtex-panel" id="bib-{{ pub_slug }}" hidden>
