@@ -39,7 +39,7 @@
 
     var autoScrollTimer = null;
     var pointerReleaseTimer = null;
-    var lockReleaseTimer = null;
+    var animRaf = null;
     var scrollRaf = null;
     var resizeRaf = null;
     var currentIndex = 0;
@@ -74,13 +74,14 @@
       return Math.min(maximum, getRawItemOffset(index));
     }
 
-    function clearTargetLock() {
+    function cancelProgrammaticScroll() {
+      if (animRaf !== null) {
+        window.cancelAnimationFrame(animRaf);
+        animRaf = null;
+      }
       lockedTargetIndex = null;
       lockedTargetLeft = null;
-      if (lockReleaseTimer !== null) {
-        window.clearTimeout(lockReleaseTimer);
-        lockReleaseTimer = null;
-      }
+      viewport.classList.remove("is-programmatic-scrolling");
     }
 
     function getClosestIndex() {
@@ -135,6 +136,15 @@
       }
     }
 
+    function syncScrollbarValue(scrollLeft) {
+      if (!scrollbar || isScrubbing) {
+        return;
+      }
+      var maximum = getMaxScroll();
+      var progress = maximum > 0 ? Math.min(1, Math.max(0, scrollLeft / maximum)) : 0;
+      scrollbar.value = String(Math.round(progress * 1000));
+    }
+
     function updateCounterOnly() {
       if (lockedTargetIndex !== null) {
         currentIndex = lockedTargetIndex;
@@ -147,44 +157,9 @@
     }
 
     function updateProgress() {
-      var maximum = getMaxScroll();
       var current = viewport.scrollLeft;
-      var progress = maximum > 0 ? Math.min(1, Math.max(0, current / maximum)) : 0;
-
-      if (scrollbar && !isScrubbing) {
-        scrollbar.value = String(Math.round(progress * 1000));
-      }
-
-      if (lockedTargetIndex !== null && lockedTargetLeft !== null && Math.abs(current - lockedTargetLeft) <= 2) {
-        currentIndex = lockedTargetIndex;
-        clearTargetLock();
-        renderCounter(currentIndex);
-        return;
-      }
-
+      syncScrollbarValue(current);
       updateCounterOnly();
-    }
-
-    function lockTarget(index, targetLeft) {
-      clearTargetLock();
-      lockedTargetIndex = index;
-      lockedTargetLeft = targetLeft;
-
-      // Safety fallback in case browser does not fire scrollend or clamps sub-pixels
-      lockReleaseTimer = window.setTimeout(function () {
-        if (lockedTargetIndex === null) {
-          return;
-        }
-        var target = lockedTargetLeft;
-        var expectedIndex = lockedTargetIndex;
-        clearTargetLock();
-        if (target !== null && Math.abs(viewport.scrollLeft - target) <= 4) {
-          currentIndex = expectedIndex;
-          renderCounter(currentIndex);
-        } else {
-          updateProgress();
-        }
-      }, prefersReducedMotion() ? 80 : 900);
     }
 
     function announceCurrent(index) {
@@ -204,21 +179,73 @@
       liveRegion.textContent = text;
     }
 
-    function scrollToPosition(position) {
-      viewport.scrollTo({
-        left: position,
-        behavior: prefersReducedMotion() ? "auto" : "smooth"
-      });
+    // Deterministic rAF scroll with scroll-snap disabled during animation so
+    // Chromium never cancels or snaps back programmatic Prev/Next transitions.
+    function animateToTarget(targetIndex, targetLeft) {
+      var clampedTarget = Math.min(getMaxScroll(), Math.max(0, targetLeft));
+
+      cancelProgrammaticScroll();
+
+      currentIndex = targetIndex;
+      lockedTargetIndex = targetIndex;
+      lockedTargetLeft = clampedTarget;
+      renderCounter(targetIndex);
+
+      var startLeft = viewport.scrollLeft;
+      var delta = clampedTarget - startLeft;
+
+      viewport.classList.add("is-programmatic-scrolling");
+      // Force style flush so scroll-behavior: auto and scroll-snap-type: none
+      // apply immediately before scrollLeft is mutated.
+      void viewport.offsetWidth;
+
+      if (prefersReducedMotion() || document.hidden || Math.abs(delta) <= 1) {
+        viewport.scrollLeft = clampedTarget;
+        syncScrollbarValue(clampedTarget);
+        lockedTargetIndex = null;
+        lockedTargetLeft = null;
+        viewport.classList.remove("is-programmatic-scrolling");
+        renderCounter(targetIndex);
+        return;
+      }
+
+      var duration = Math.min(440, Math.max(240, Math.round(Math.abs(delta) * 0.32)));
+      var startTime = null;
+
+      function tick(frameTime) {
+        if (startTime === null) {
+          startTime = frameTime;
+        }
+        var elapsed = Math.max(0, frameTime - startTime);
+        var progress = Math.min(1, elapsed / duration);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        var nextLeft = progress >= 1 ? clampedTarget : startLeft + delta * eased;
+
+        viewport.scrollLeft = nextLeft;
+        syncScrollbarValue(nextLeft);
+
+        if (progress < 1) {
+          animRaf = window.requestAnimationFrame(tick);
+        } else {
+          animRaf = null;
+          viewport.scrollLeft = clampedTarget;
+          syncScrollbarValue(clampedTarget);
+          currentIndex = targetIndex;
+          lockedTargetIndex = null;
+          lockedTargetLeft = null;
+          viewport.classList.remove("is-programmatic-scrolling");
+          renderCounter(currentIndex);
+        }
+      }
+
+      animRaf = window.requestAnimationFrame(tick);
     }
 
     function goToIndex(index, shouldAnnounce) {
       var clampedIndex = Math.max(0, Math.min(items.length - 1, index));
       var targetLeft = clampedIndex === items.length - 1 ? getMaxScroll() : getItemAnchor(clampedIndex);
 
-      currentIndex = clampedIndex;
-      lockTarget(clampedIndex, targetLeft);
-      renderCounter(clampedIndex);
-      scrollToPosition(targetLeft);
+      animateToTarget(clampedIndex, targetLeft);
 
       if (shouldAnnounce) {
         announceCurrent(clampedIndex);
@@ -282,10 +309,7 @@
         }
       }
 
-      currentIndex = targetIndex;
-      lockTarget(targetIndex, targetLeft);
-      renderCounter(targetIndex);
-      scrollToPosition(targetLeft);
+      animateToTarget(targetIndex, targetLeft);
 
       if (shouldAnnounce) {
         announceCurrent(targetIndex);
@@ -353,7 +377,7 @@
     // Smooth, jitter-free range scrubbing
     if (scrollbar) {
       function startScrub() {
-        clearTargetLock();
+        cancelProgrammaticScroll();
         isScrubbing = true;
         viewport.classList.add("is-scrubbing");
         updateAutoScroll();
@@ -373,7 +397,7 @@
       scrollbar.addEventListener("pointerdown", startScrub);
       scrollbar.addEventListener("touchstart", startScrub, { passive: true });
       scrollbar.addEventListener("input", function () {
-        clearTargetLock();
+        cancelProgrammaticScroll();
         var maximum = getMaxScroll();
         var percentage = Number(scrollbar.value) / 1000;
         if (!isScrubbing) {
@@ -437,7 +461,7 @@
     });
 
     viewport.addEventListener("pointerdown", function () {
-      clearTargetLock();
+      cancelProgrammaticScroll();
       if (pointerReleaseTimer) {
         window.clearTimeout(pointerReleaseTimer);
         pointerReleaseTimer = null;
@@ -446,8 +470,8 @@
       updateAutoScroll();
     });
 
-    viewport.addEventListener("touchstart", clearTargetLock, { passive: true });
-    viewport.addEventListener("wheel", clearTargetLock, { passive: true });
+    viewport.addEventListener("touchstart", cancelProgrammaticScroll, { passive: true });
+    viewport.addEventListener("wheel", cancelProgrammaticScroll, { passive: true });
 
     function releasePointer(delayMs) {
       if (!isPointerDown) {
@@ -473,6 +497,9 @@
 
     // Throttled scroll & resize updates via rAF
     viewport.addEventListener("scroll", function () {
+      if (animRaf !== null) {
+        return;
+      }
       if (scrollRaf !== null) {
         return;
       }
@@ -483,15 +510,8 @@
     }, { passive: true });
 
     viewport.addEventListener("scrollend", function () {
-      if (lockedTargetIndex !== null) {
-        var target = lockedTargetLeft;
-        var expectedIndex = lockedTargetIndex;
-        clearTargetLock();
-        if (target !== null && Math.abs(viewport.scrollLeft - target) <= 4) {
-          currentIndex = expectedIndex;
-          renderCounter(currentIndex);
-          return;
-        }
+      if (animRaf !== null) {
+        return;
       }
       updateProgress();
     });
