@@ -114,20 +114,22 @@
           <div class="media-frame media-frame--video">
             <video
               class="media-frame__media"
+              autoplay
               muted
               loop
               playsinline
-              preload="none"
+              webkit-playsinline="true"
+              preload="metadata"
               {% if img_src != "" %}poster="{{ img_src }}"{% endif %}
               width="{{ link.width | default: 800 }}"
               height="{{ link.height | default: 450 }}"
               data-autoplay-video
               aria-label="Demonstration video for {{ link.title | escape }}">
-              {%- if webm_src != "" -%}
-              <source src="{{ webm_src }}" type="video/webm">
-              {%- endif -%}
               {%- if mp4_src != "" -%}
               <source src="{{ mp4_src }}" type="video/mp4">
+              {%- endif -%}
+              {%- if webm_src != "" -%}
+              <source src="{{ webm_src }}" type="video/webm">
               {%- endif -%}
             </video>
             <button
