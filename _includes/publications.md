@@ -83,6 +83,14 @@
     {%- assign title_url = link.pdf -%}
     {%- if title_url == nil or title_url == "" -%}{%- assign title_url = link.page -%}{%- endif -%}
     {%- if title_url == nil or title_url == "" -%}{%- assign title_url = link.code -%}{%- endif -%}
+    {%- assign patent_url = "" -%}
+    {%- if link.patent and link.patent != "" -%}
+      {%- if link.patent contains "://" -%}
+        {%- assign patent_url = link.patent -%}
+      {%- else -%}
+        {%- assign patent_url = link.patent | remove_first: "./" | relative_url -%}
+      {%- endif -%}
+    {%- endif -%}
     {%- assign media_type = link.media_type | default: "image" -%}
     {%- assign img_src = "" -%}
     {%- if link.image and link.image != "" -%}
@@ -248,6 +256,10 @@
 
             {%- if link.code and link.code != "" -%}
             <a href="{{ link.code }}" class="pill-btn" target="_blank" rel="noopener noreferrer">Code</a>
+            {%- endif -%}
+
+            {%- if patent_url != "" -%}
+            <a href="{{ patent_url }}" class="pill-btn" target="_blank" rel="noopener noreferrer">Patent</a>
             {%- endif -%}
 
             {%- if link.bibtex and link.bibtex != "" -%}

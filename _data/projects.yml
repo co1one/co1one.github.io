@@ -96,6 +96,7 @@ main:
     overview: "Deployed a generalizable quadrupedal whole-body grasping system (QuadWBG) at Galbot, integrating a 5D whole-body locomotion controller, Generalized Oriented Reachability Map (GORM) planning, and real-time grasping perception for autonomous floor-to-shelf pick-and-place."
     website: "https://quadwbg.github.io/"
     code: "https://github.com/javokhirajabov/quadwbg"
+    patent: "/assets/files/CN119369391A.pdf"
     notes:
       - "CN Patent CN119369391A · App. No. 202411516827.8 (Published Jan 2025, Galbot)"
     media_type: "video"

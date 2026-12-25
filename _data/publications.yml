@@ -368,6 +368,7 @@ main:
     pdf: "https://arxiv.org/pdf/2411.06782"
     page: "https://quadwbg.github.io/"
     code: "https://github.com/javokhirajabov/quadwbg"
+    patent: "/assets/files/CN119369391A.pdf"
     github_repo: "javokhirajabov/quadwbg"
     media_type: "image"
     image: "/assets/img/publications/wholebody.webp"

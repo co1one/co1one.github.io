@@ -72,6 +72,14 @@
         {%- assign problem_url = link.problem_pdf | remove_first: "./" | relative_url -%}
       {%- endif -%}
     {%- endif -%}
+    {%- assign patent_url = "" -%}
+    {%- if link.patent and link.patent != "" -%}
+      {%- if link.patent contains "://" -%}
+        {%- assign patent_url = link.patent -%}
+      {%- else -%}
+        {%- assign patent_url = link.patent | remove_first: "./" | relative_url -%}
+      {%- endif -%}
+    {%- endif -%}
 
     {%- assign title_url = pdf_url -%}
     {%- if title_url == "" and site_url and site_url != "" -%}{%- assign title_url = site_url -%}{%- endif -%}
@@ -254,7 +262,7 @@
           </div>
           {%- endif -%}
 
-          {%- if link.video_url or site_url or code_url or pdf_url != "" or problem_url != "" or link.patent -%}
+          {%- if link.video_url or site_url or code_url or pdf_url != "" or problem_url != "" or patent_url != "" -%}
           <div class="entry-links">
             {%- if link.video_url and link.video_url != "" -%}
             <a href="{{ link.video_url }}" class="pill-btn pill-btn--video" target="_blank" rel="noopener noreferrer">
@@ -281,8 +289,8 @@
             <a href="{{ problem_url }}" class="pill-btn" target="_blank" rel="noopener noreferrer">Problem Statement</a>
             {%- endif -%}
 
-            {%- if link.patent and link.patent != "" -%}
-            <a href="{{ link.patent }}" class="pill-btn" target="_blank" rel="noopener noreferrer">Patent</a>
+            {%- if patent_url != "" -%}
+            <a href="{{ patent_url }}" class="pill-btn" target="_blank" rel="noopener noreferrer">Patent</a>
             {%- endif -%}
           </div>
           {%- endif -%}
