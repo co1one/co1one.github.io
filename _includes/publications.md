@@ -83,14 +83,6 @@
     {%- assign title_url = link.pdf -%}
     {%- if title_url == nil or title_url == "" -%}{%- assign title_url = link.page -%}{%- endif -%}
     {%- if title_url == nil or title_url == "" -%}{%- assign title_url = link.code -%}{%- endif -%}
-    {%- assign patent_url = "" -%}
-    {%- if link.patent and link.patent != "" -%}
-      {%- if link.patent contains "://" -%}
-        {%- assign patent_url = link.patent -%}
-      {%- else -%}
-        {%- assign patent_url = link.patent | remove_first: "./" | relative_url -%}
-      {%- endif -%}
-    {%- endif -%}
     {%- assign media_type = link.media_type | default: "image" -%}
     {%- assign img_src = "" -%}
     {%- if link.image and link.image != "" -%}
@@ -225,16 +217,6 @@
           </div>
           {%- endif -%}
 
-          {%- if link.notes and link.notes != "" -%}
-          <div class="entry-card__notes">
-            {%- for note in link.notes -%}
-              {%- if note != "" -%}
-              <span class="note-tag">{{ note | strip_html }}</span>
-              {%- endif -%}
-            {%- endfor -%}
-          </div>
-          {%- endif -%}
-
           {%- if link.topics and link.topics.size > 0 -%}
           <div class="entry-card__tags" aria-label="Topics">
             {%- for tp in link.topics -%}
@@ -256,10 +238,6 @@
 
             {%- if link.code and link.code != "" -%}
             <a href="{{ link.code }}" class="pill-btn" target="_blank" rel="noopener noreferrer">Code</a>
-            {%- endif -%}
-
-            {%- if patent_url != "" -%}
-            <a href="{{ patent_url }}" class="pill-btn" target="_blank" rel="noopener noreferrer">Patent</a>
             {%- endif -%}
 
             {%- if link.bibtex and link.bibtex != "" -%}

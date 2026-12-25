@@ -62,8 +62,8 @@ bundle exec jekyll build --safe --destination /tmp/jekyll-site-preview
 
 - **Profile, Contact & SEO**: Edit `_config.yml`.
 - **About Me & Openings**: Edit `index.md`.
-- **Publications**: Add an entry under `main:` in `_data/publications.yml` (`id`, `title`, `authors`, `year`, `conference_short`, `selected`, `topics`, `award`, `pdf`, `page`, `code`, `patent`, `github_repo`, `bibtex`, `media_type`, `image`, `width`, `height`, plus `video_mp4`/`video_webm` for video teasers). Your name (`site.title`) is highlighted automatically in templates—write plain text in `authors`.
-- **Projects**: Add an entry under `main:` in `_data/projects.yml` (`id`, `title`, `category`, `year`, `selected`, `overview`, links, and media fields). Put downloadable PDFs under `assets/files/`.
+- **Publications**: Add an entry under `main:` in `_data/publications.yml` (`id`, `title`, `authors`, `year`, `conference_short`, `selected`, `topics`, `award`, `pdf`, `page`, `code`, `github_repo`, `bibtex`, `media_type`, `image`, `width`, `height`, plus `video_mp4`/`video_webm` for video teasers). Your name (`site.title`) is highlighted automatically in templates—write plain text in `authors`.
+- **Projects**: Add an entry under `main:` in `_data/projects.yml` (`id`, `title`, `category`, `year`, `selected`, `overview`, links including `patent`, and media fields). Put downloadable PDFs under `assets/files/`.
 - **Experience**: Add an entry under `main:` in `_data/experience.yml` with the organization logo in `assets/img/info/`.
 - **Life Photos**: Prepend an entry in `_data/life_photos.yml` (rendered in YAML order) with the compressed `.webp` file under `assets/img/life/`.
 
