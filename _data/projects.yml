@@ -8,7 +8,10 @@ main:
     selected: true
     overview: "Built RealDexUMI to collect dexterous manipulation data and enable zero-gap transfer across different robot bodies using the U1 end-effector."
     video_url: "https://www.youtube.com/watch?v=CkSxiHJFJw8"
+    patent: "/assets/files/CN122539435A.pdf"
     related_pub: "realdexumi"
+    notes:
+      - "CN Patent CN122539435B · App. No. 202610765977.5 (Granted Dec 2026, First Inventor, BeingBeyond)"
     media_type: "video"
     image: "/assets/video/dexumi_poster.webp"
     video_mp4: "/assets/video/dexumi.mp4"
@@ -28,8 +31,8 @@ main:
     image: "/assets/video/d1_teleop_poster.webp"
     video_mp4: "/assets/video/d1_teleop.mp4"
     video_webm: "/assets/video/d1_teleop.webm"
-    width: 240
-    height: 134
+    width: 960
+    height: 540
 
   - id: teleop-unitree-g1
     title: "Teleoperation with Unitree G1"

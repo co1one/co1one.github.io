@@ -157,28 +157,29 @@ main:
         archivePrefix = {arXiv}
       }
 
-  - id: unitachand
-    title: "UniTacHand: Unified Spatio-Tactile Representation for Human to Robotic Hand Skill Transfer"
-    authors: "Chi Zhang*, Penglin Cai*, Haoqi Yuan, Chaoyi Xu, Zongqing Lu†"
+  - id: modex
+    title: "MoDex: Towards Universal Multi-Object Dexterous Grasping"
+    authors: "Jing Xiong*, Jiale Xie*, Haoqi Yuan, Chaoyi Xu, Zongqing Lu†"
     year: 2026
-    conference_short: "arXiv 2026"
+    conference_short: "CoRL 2026"
     selected: false
     topics:
       - "Dexterous Manipulation"
-    pdf: "https://arxiv.org/pdf/2512.21233"
-    page: "https://beingbeyond.github.io/UniTacHand/"
-    code: "https://github.com/BeingBeyond/UniTacHand"
-    github_repo: "BeingBeyond/UniTacHand"
+    pdf: "https://arxiv.org/pdf/2610.23888"
+    code: "https://github.com/Aurora-Xiong/MoDex"
+    github_repo: "Aurora-Xiong/MoDex"
     media_type: "image"
-    image: "/assets/img/publications/unitachandpipeline.webp"
+    image: "/assets/img/publications/modex.webp"
     width: 1280
-    height: 694
+    height: 605
     bibtex: |
-      @article{zhang2025unitachand,
-        title   = {{UniTacHand}: Unified Spatio-Tactile Representation for Human to Robotic Hand Skill Transfer},
-        author  = {Chi Zhang and Penglin Cai and Haoqi Yuan and Chaoyi Xu and Zongqing Lu},
-        journal = {arXiv preprint arXiv:2512.21233},
-        year    = {2025}
+      @inproceedings{xiong2026modex,
+        title     = {{MoDex}: Towards Universal Multi-Object Dexterous Grasping},
+        author    = {Jing Xiong and Jiale Xie and Haoqi Yuan and Chaoyi Xu and Zongqing Lu},
+        booktitle = {Conference on Robot Learning (CoRL)},
+        year      = {2026},
+        eprint    = {2610.23888},
+        archivePrefix = {arXiv}
       }
 
   - id: demofungrasp
@@ -289,6 +290,149 @@ main:
         year      = {2026},
         eprint    = {2507.15597},
         archivePrefix = {arXiv}
+      }
+
+  - id: sketch
+    title: "3D Manipulation Sketches Make Robot Data Generation Controllable"
+    authors: "Yangtao Chen*, Chuan Mao*, Zijun Pan, Hongyu Duan, Ziheng Xi, Sipeng Zheng, Haiweng Xu, Chaoyi Xu, Yanwei Fu†, Yong-Lu Li†, Zongqing Lu†"
+    year: 2026
+    conference_short: "arXiv 2026"
+    selected: false
+    topics:
+      - "VLA & World Models"
+      - "Dexterous Manipulation"
+    pdf: "https://arxiv.org/pdf/2612.01057"
+    page: "https://research.beingbeyond.com/sketch"
+    media_type: "image"
+    image: "/assets/img/publications/sketch.webp"
+    width: 1280
+    height: 598
+    bibtex: |
+      @article{chen2026sketch,
+        title   = {{3D} Manipulation Sketches Make Robot Data Generation Controllable},
+        author  = {Yangtao Chen and Chuan Mao and Zijun Pan and Hongyu Duan and Ziheng Xi and Sipeng Zheng and Haiweng Xu and Chaoyi Xu and Yanwei Fu and Yong-Lu Li and Zongqing Lu},
+        journal = {arXiv preprint arXiv:2612.01057},
+        year    = {2026}
+      }
+
+  - id: robonoid
+    title: "RoboNoid: Scaling Humanoid Intelligence through Agentic Composition and Adaptation"
+    authors: "Yu Bai, Ziyi Bai, Ming-Ming Yu, Chaojie Li, Chaoyi Xu, Jintao Li, Siqi Li, Boyu Li, Xinrun Xu, Shuyi Lin, Heng Wang, Zhiwei Yu, Börje F. Karlsson†"
+    year: 2026
+    conference_short: "arXiv 2026"
+    selected: false
+    topics:
+      - "Whole-Body"
+      - "Benchmarks & Agents"
+    pdf: "https://arxiv.org/pdf/2611.41507"
+    code: "https://github.com/BAAI-Agents/RoboNoid"
+    github_repo: "BAAI-Agents/RoboNoid"
+    media_type: "image"
+    image: "/assets/img/publications/robonoid.webp"
+    width: 1280
+    height: 585
+    bibtex: |
+      @article{bai2026robonoid,
+        title   = {{RoboNoid}: Scaling Humanoid Intelligence through Agentic Composition and Adaptation},
+        author  = {Yu Bai and Ziyi Bai and Ming-Ming Yu and Chaojie Li and Chaoyi Xu and Jintao Li and Siqi Li and Boyu Li and Xinrun Xu and Shuyi Lin and Heng Wang and Zhiwei Yu and B{\"o}rje F. Karlsson},
+        journal = {arXiv preprint arXiv:2611.41507},
+        year    = {2026}
+      }
+
+  - id: ttp
+    title: "Human-Centric Transferable Tactile Pre-Training for Dexterous Robotic Manipulation"
+    authors: "Chi Zhang*, Penglin Cai*, Ziheng Xi, Haoqi Yuan, Hao Luo, Wanpeng Zhang, Sipeng Zheng, Chaoyi Xu, Zongqing Lu†"
+    year: 2026
+    conference_short: "arXiv 2026"
+    selected: false
+    topics:
+      - "Dexterous Manipulation"
+    pdf: "https://arxiv.org/pdf/2607.01067"
+    page: "https://research.beingbeyond.com/ttp"
+    code: "https://github.com/BeingBeyond/TTP"
+    github_repo: "BeingBeyond/TTP"
+    media_type: "image"
+    image: "/assets/img/publications/ttp.webp"
+    width: 1280
+    height: 689
+    bibtex: |
+      @article{zhang2026ttp,
+        title   = {Human-Centric Transferable Tactile Pre-Training for Dexterous Robotic Manipulation},
+        author  = {Chi Zhang and Penglin Cai and Ziheng Xi and Haoqi Yuan and Hao Luo and Wanpeng Zhang and Sipeng Zheng and Chaoyi Xu and Zongqing Lu},
+        journal = {arXiv preprint arXiv:2607.01067},
+        year    = {2026}
+      }
+
+  - id: ptr
+    title: "Conservative Offline Robot Policy Learning via Posterior-Transition Reweighting"
+    authors: "Wanpeng Zhang, Hao Luo, Sipeng Zheng, Yicheng Feng, Haiweng Xu, Ziheng Xi, Chaoyi Xu, Haoqi Yuan, Zongqing Lu†"
+    year: 2026
+    conference_short: "arXiv 2026"
+    selected: false
+    topics:
+      - "VLA & World Models"
+    pdf: "https://arxiv.org/pdf/2603.16542"
+    page: "https://research.beingbeyond.com/ptr"
+    code: "https://github.com/BeingBeyond/PTR"
+    github_repo: "BeingBeyond/PTR"
+    media_type: "image"
+    image: "/assets/img/publications/ptr.webp"
+    width: 1280
+    height: 480
+    bibtex: |
+      @article{zhang2026ptr,
+        title   = {Conservative Offline Robot Policy Learning via Posterior-Transition Reweighting},
+        author  = {Wanpeng Zhang and Hao Luo and Sipeng Zheng and Yicheng Feng and Haiweng Xu and Ziheng Xi and Chaoyi Xu and Haoqi Yuan and Zongqing Lu},
+        journal = {arXiv preprint arXiv:2603.16542},
+        year    = {2026}
+      }
+
+  - id: rethink-vla
+    title: "Rethinking Visual-Language-Action Model Scaling: Alignment, Mixture, and Regularization"
+    authors: "Ye Wang*, Sipeng Zheng*, Hao Luo*, Wanpeng Zhang*, Haoqi Yuan, Chaoyi Xu, Haiweng Xu, Yicheng Feng, Mingyang Yu, Zhiyu Kang, Zongqing Lu, Qin Jin†"
+    year: 2026
+    conference_short: "arXiv 2026"
+    selected: false
+    topics:
+      - "VLA & World Models"
+    pdf: "https://arxiv.org/pdf/2602.09722"
+    page: "https://research.beingbeyond.com/rethink_vla"
+    code: "https://github.com/BeingBeyond/Rethink_VLA"
+    github_repo: "BeingBeyond/Rethink_VLA"
+    media_type: "image"
+    image: "/assets/img/publications/rethink_vla.webp"
+    width: 1280
+    height: 431
+    bibtex: |
+      @article{wang2026rethinkvla,
+        title   = {Rethinking Visual-Language-Action Model Scaling: Alignment, Mixture, and Regularization},
+        author  = {Ye Wang and Sipeng Zheng and Hao Luo and Wanpeng Zhang and Haoqi Yuan and Chaoyi Xu and Haiweng Xu and Yicheng Feng and Mingyang Yu and Zhiyu Kang and Zongqing Lu and Qin Jin},
+        journal = {arXiv preprint arXiv:2602.09722},
+        year    = {2026}
+      }
+
+  - id: unitachand
+    title: "UniTacHand: Unified Spatio-Tactile Representation for Human to Robotic Hand Skill Transfer"
+    authors: "Chi Zhang*, Penglin Cai*, Haoqi Yuan, Chaoyi Xu, Zongqing Lu†"
+    year: 2026
+    conference_short: "arXiv 2026"
+    selected: false
+    topics:
+      - "Dexterous Manipulation"
+    pdf: "https://arxiv.org/pdf/2512.21233"
+    page: "https://beingbeyond.github.io/UniTacHand/"
+    code: "https://github.com/BeingBeyond/UniTacHand"
+    github_repo: "BeingBeyond/UniTacHand"
+    media_type: "image"
+    image: "/assets/img/publications/unitachandpipeline.webp"
+    width: 1280
+    height: 694
+    bibtex: |
+      @article{zhang2025unitachand,
+        title   = {{UniTacHand}: Unified Spatio-Tactile Representation for Human to Robotic Hand Skill Transfer},
+        author  = {Chi Zhang and Penglin Cai and Haoqi Yuan and Chaoyi Xu and Zongqing Lu},
+        journal = {arXiv preprint arXiv:2512.21233},
+        year    = {2025}
       }
 
   - id: roboverse
