@@ -12,7 +12,7 @@ Previously, I was a research intern at <a href="https://pku-epic.github.io/" tar
 During my time there, I worked closely with <a href="https://user432.github.io/" target="_blank" rel="noopener noreferrer">Gireesh Nandiraju</a> and <a href="https://42jaylonw.github.io/" target="_blank" rel="noopener noreferrer">Jaylon Wang</a>.
 
 I may have started from the bottom, but now I'm... well, still on my way up (slowly)! And I really enjoy the journey along this (tough) path.
-I also play basketball🏀 and hit the gym💪 a lot (<s>though much less since starting my PhD</s>).
+I also play basketball🏀 and hit the gym💪 a lot (<s>but not really since becoming a research intern</s>).
 
 I have extensive experience collaborating with international teams, am fluent in English, and am enthusiastic about connecting with peers for academic exchange, as well as exploring new research and career opportunities.
 It would be my great honor to treat you to a coffee☕ or a beer🍻 for an engaging face-to-face conversation!

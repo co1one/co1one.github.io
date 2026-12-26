@@ -138,7 +138,7 @@ main:
     selected: true
     topics:
       - "VLA & World Models"
-    award: "CoRL 2026 Oral"
+    award: "CoRL 2026 Oral (Top 1%)"
     pdf: "https://arxiv.org/pdf/2601.12993"
     page: "https://research.beingbeyond.com/being-h05"
     code: "https://github.com/BeingBeyond/Being-H"

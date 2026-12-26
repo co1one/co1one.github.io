@@ -28,9 +28,9 @@ main:
     overview: "Built the world's first desktop robotic system combining a dexterous hand, robotic arm, and active vision, designed for seamless integration with advanced embodied AI algorithms."
     video_url: "https://www.youtube.com/watch?v=XRCcJAU84yA"
     media_type: "video"
-    image: "/assets/video/d1_teleop_poster.webp"
-    video_mp4: "/assets/video/d1_teleop.mp4"
-    video_webm: "/assets/video/d1_teleop.webm"
+    image: "/assets/video/d1_teleop_hd_poster.webp"
+    video_mp4: "/assets/video/d1_teleop_hd.mp4"
+    video_webm: "/assets/video/d1_teleop_hd.webm"
     width: 960
     height: 540
 
