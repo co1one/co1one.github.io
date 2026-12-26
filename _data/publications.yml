@@ -33,7 +33,7 @@ main:
     conference_short: "ECCV 2026"
     selected: false
     topics:
-      - "VLA & World Models"
+      - "VLA & WAM"
     pdf: "https://arxiv.org/pdf/2512.01715"
     page: "https://research.beingbeyond.com/dig"
     code: "https://github.com/BeingBeyond/DiG"
@@ -59,7 +59,7 @@ main:
     conference_short: "NeurIPS 2026"
     selected: true
     topics:
-      - "VLA & World Models"
+      - "VLA & WAM"
     pdf: "https://arxiv.org/pdf/2605.00078"
     page: "https://research.beingbeyond.com/being-h07"
     code: "https://github.com/BeingBeyond/Being-H"
@@ -85,7 +85,7 @@ main:
     conference_short: "ICML 2026"
     selected: false
     topics:
-      - "VLA & World Models"
+      - "VLA & WAM"
     award: "ICML 2026 Spotlight (Top 2%)"
     pdf: "https://arxiv.org/pdf/2605.04525"
     page: "https://hdflow-page.github.io/"
@@ -112,7 +112,7 @@ main:
     conference_short: "RSS 2026"
     selected: false
     topics:
-      - "VLA & World Models"
+      - "VLA & WAM"
     pdf: "https://www.roboticsproceedings.org/rss22/p081.pdf"
     media_type: "image"
     image: "/assets/img/publications/xdiff.webp"
@@ -137,7 +137,7 @@ main:
     conference_short: "CoRL 2026"
     selected: true
     topics:
-      - "VLA & World Models"
+      - "VLA & WAM"
     award: "CoRL 2026 Oral (Top 1%)"
     pdf: "https://arxiv.org/pdf/2601.12993"
     page: "https://research.beingbeyond.com/being-h05"
@@ -273,7 +273,7 @@ main:
     conference_short: "ICML 2026"
     selected: true
     topics:
-      - "VLA & World Models"
+      - "VLA & WAM"
     pdf: "https://arxiv.org/pdf/2507.15597"
     page: "https://beingbeyond.github.io/Being-H0/"
     code: "https://github.com/BeingBeyond/Being-H0"
@@ -299,7 +299,7 @@ main:
     conference_short: "arXiv 2026"
     selected: false
     topics:
-      - "VLA & World Models"
+      - "VLA & WAM"
       - "Dexterous Manipulation"
     pdf: "https://arxiv.org/pdf/2612.01057"
     page: "https://research.beingbeyond.com/sketch"
@@ -370,7 +370,7 @@ main:
     conference_short: "arXiv 2026"
     selected: false
     topics:
-      - "VLA & World Models"
+      - "VLA & WAM"
     pdf: "https://arxiv.org/pdf/2603.16542"
     page: "https://research.beingbeyond.com/ptr"
     code: "https://github.com/BeingBeyond/PTR"
@@ -394,7 +394,7 @@ main:
     conference_short: "arXiv 2026"
     selected: false
     topics:
-      - "VLA & World Models"
+      - "VLA & WAM"
     pdf: "https://arxiv.org/pdf/2602.09722"
     page: "https://research.beingbeyond.com/rethink_vla"
     code: "https://github.com/BeingBeyond/Rethink_VLA"
@@ -470,7 +470,7 @@ main:
     conference_short: "ICCV 2025"
     selected: false
     topics:
-      - "VLA & World Models"
+      - "VLA & WAM"
       - "Dexterous Manipulation"
     pdf: "https://arxiv.org/pdf/2503.16806"
     page: "https://pku-epic.github.io/DyWA/"
