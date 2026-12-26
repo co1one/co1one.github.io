@@ -107,7 +107,15 @@
       <div class="entry-card__grid">
         <div class="entry-card__media">
           {%- if media_type == "video" and (mp4_src != "" or webm_src != "") -%}
-          <div class="media-frame media-frame--video">
+          <div
+            class="media-frame media-frame--video"
+            data-video-lightbox-trigger
+            {% if mp4_src != "" %}data-lightbox-video-mp4="{{ mp4_src }}"{% endif %}
+            {% if webm_src != "" %}data-lightbox-video-webm="{{ webm_src }}"{% endif %}
+            {% if img_src != "" %}data-lightbox-poster="{{ img_src }}"{% endif %}
+            data-lightbox-caption="{{ link.title | escape }}"
+            data-lightbox-meta="{{ link.conference_short | default: '' | escape }}"
+            {% if link.video_url and link.video_url != "" %}data-lightbox-external-url="{{ link.video_url | escape }}"{% endif %}>
             <video
               class="media-frame__media"
               autoplay
@@ -128,6 +136,19 @@
               <source src="{{ webm_src }}" type="video/webm">
               {%- endif -%}
             </video>
+            <button
+              type="button"
+              class="media-expand-btn"
+              data-video-expand
+              aria-label="Expand demonstration video for {{ link.title | escape }}"
+              title="Expand video with playback controls">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </button>
             <button
               type="button"
               class="media-play-toggle"
@@ -236,6 +257,17 @@
               aria-controls="bib-{{ pub_slug }}">
               BibTeX
             </button>
+            {%- endif -%}
+
+            {%- if link.related_project and link.related_project != "" -%}
+            {%- assign rel_proj_slug = link.related_project | append: "" | slugify -%}
+            <a href="#proj-{{ rel_proj_slug }}" class="pill-btn pill-btn--internal" data-jump-target="proj-{{ rel_proj_slug }}">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <polyline points="19 12 12 19 5 12"></polyline>
+              </svg>
+              Hardware Demo
+            </a>
             {%- endif -%}
 
             {%- assign repo_slug = "" -%}

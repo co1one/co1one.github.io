@@ -86,6 +86,7 @@
     {%- if title_url == "" and code_url and code_url != "" -%}{%- assign title_url = code_url -%}{%- endif -%}
     {%- if title_url == "" and link.video_url and link.video_url != "" -%}{%- assign title_url = link.video_url -%}{%- endif -%}
     {%- if title_url == "" and problem_url != "" -%}{%- assign title_url = problem_url -%}{%- endif -%}
+    {%- if title_url == "" and patent_url != "" -%}{%- assign title_url = patent_url -%}{%- endif -%}
 
     {%- assign media_type = link.media_type | default: "image" -%}
     {%- assign img_src = "" -%}
@@ -111,7 +112,15 @@
       <div class="entry-card__grid">
         <div class="entry-card__media">
           {%- if media_type == "video" and (mp4_src != "" or webm_src != "") -%}
-          <div class="media-frame media-frame--video">
+          <div
+            class="media-frame media-frame--video"
+            data-video-lightbox-trigger
+            {% if mp4_src != "" %}data-lightbox-video-mp4="{{ mp4_src }}"{% endif %}
+            {% if webm_src != "" %}data-lightbox-video-webm="{{ webm_src }}"{% endif %}
+            {% if img_src != "" %}data-lightbox-poster="{{ img_src }}"{% endif %}
+            data-lightbox-caption="{{ link.title | escape }}"
+            data-lightbox-meta="{% if link.category %}{{ link.category | escape }}{% if display_year %} · {{ display_year }}{% endif %}{% elsif display_year %}{{ display_year }}{% endif %}"
+            {% if link.video_url and link.video_url != "" %}data-lightbox-external-url="{{ link.video_url | escape }}"{% endif %}>
             <video
               class="media-frame__media"
               autoplay
@@ -132,6 +141,19 @@
               <source src="{{ webm_src }}" type="video/webm">
               {%- endif -%}
             </video>
+            <button
+              type="button"
+              class="media-expand-btn"
+              data-video-expand
+              aria-label="Expand demonstration video for {{ link.title | escape }}"
+              title="Expand video with playback controls">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </button>
             <button
               type="button"
               class="media-play-toggle"
@@ -253,7 +275,7 @@
           </div>
           {%- endif -%}
 
-          {%- if link.video_url or site_url or code_url or pdf_url != "" or problem_url != "" or patent_url != "" -%}
+          {%- if link.video_url or site_url or code_url or pdf_url != "" or problem_url != "" or patent_url != "" or (link.related_pub and link.related_pub != "") -%}
           <div class="entry-links">
             {%- if link.video_url and link.video_url != "" -%}
             <a href="{{ link.video_url }}" class="pill-btn pill-btn--video" target="_blank" rel="noopener noreferrer">
@@ -282,6 +304,17 @@
 
             {%- if patent_url != "" -%}
             <a href="{{ patent_url }}" class="pill-btn" target="_blank" rel="noopener noreferrer">Patent</a>
+            {%- endif -%}
+
+            {%- if link.related_pub and link.related_pub != "" -%}
+            {%- assign rel_pub_slug = link.related_pub | append: "" | slugify -%}
+            <a href="#pub-{{ rel_pub_slug }}" class="pill-btn pill-btn--internal" data-jump-target="pub-{{ rel_pub_slug }}">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+              </svg>
+              Related Paper
+            </a>
             {%- endif -%}
           </div>
           {%- endif -%}

@@ -18,9 +18,8 @@
     <link rel="icon" type="image/png" sizes="32x32" href="{{ favicon_png_url }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ apple_icon_url }}">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&family=Ubuntu+Mono:wght@400;700&display=swap">
+    <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/crimson-pro-400.woff2' | relative_url }}" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/crimson-pro-600.woff2' | relative_url }}" crossorigin>
 
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 
@@ -45,10 +44,15 @@
         "name": {{ site.affiliation | jsonify }}{% if site.affiliation_link %},
         "url": {{ site.affiliation_link | jsonify }}{% endif %}
       },{% endif %}
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BeingBeyond",
+        "url": "https://beingbeyond.com/"
+      },
       "url": {{ site_base | append: '/' | jsonify }},
       "image": {{ site_base | append: avatar_url | jsonify }},
       {% if site.description %}"description": {{ site.description | jsonify }},{% endif %}
-      "knowsAbout": ["Embodied AI", "Dexterous Manipulation", "Robotics", "Vision-Language-Action Models", "Humanoid Robots"],
+      "knowsAbout": ["Embodied AI", "Dexterous Manipulation", "Robotic Hardware", "Vision-Language-Action Models"],
       "sameAs": [
         {%- assign first_same = true -%}
         {%- for item in same_as_list -%}
@@ -93,21 +97,23 @@
         </div>
         {% endif %}
 
-        <h1 class="sidebar-name">{{ site.title }}</h1>
+        <div class="sidebar-identity">
+          <h1 class="sidebar-name">{{ site.title }}</h1>
 
-        {% if site.position %}
-        <p class="sidebar-position">{{ site.position }}</p>
-        {% endif %}
-
-        {% if site.affiliation %}
-          {% if site.affiliation_link %}
-          <p class="sidebar-affiliation">
-            <a href="{{ site.affiliation_link }}" target="_blank" rel="noopener noreferrer">{{ site.affiliation }}</a>
-          </p>
-          {% else %}
-          <p class="sidebar-affiliation">{{ site.affiliation }}</p>
+          {% if site.position %}
+          <p class="sidebar-position">{{ site.position }}</p>
           {% endif %}
-        {% endif %}
+
+          {% if site.affiliation %}
+            {% if site.affiliation_link %}
+            <p class="sidebar-affiliation">
+              <a href="{{ site.affiliation_link }}" target="_blank" rel="noopener noreferrer">{{ site.affiliation }}</a>
+            </p>
+            {% else %}
+            <p class="sidebar-affiliation">{{ site.affiliation }}</p>
+            {% endif %}
+          {% endif %}
+        </div>
 
         <div class="sidebar-contact">
           {% if site.wechat %}
@@ -306,6 +312,8 @@
 
           <img class="modal-dialog__image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" width="1" height="1" data-lightbox-img>
 
+          <video class="lightbox-dialog__video" data-lightbox-video controls playsinline loop hidden></video>
+
           <button type="button" class="modal-dialog__nav modal-dialog__nav--next" data-lightbox-next aria-label="Next image" hidden>
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
               <polyline points="9 18 15 12 9 6"></polyline>
@@ -313,7 +321,12 @@
           </button>
         </div>
 
-        <p id="lightbox-caption" class="modal-dialog__caption" data-lightbox-caption></p>
+        <div class="modal-dialog__footer" data-lightbox-footer>
+          <p id="lightbox-caption" class="modal-dialog__caption" data-lightbox-caption></p>
+          <a class="pill-btn pill-btn--video modal-dialog__ext" href="#" target="_blank" rel="noopener noreferrer" data-lightbox-ext hidden>
+            Watch Full Video <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
       </div>
     </dialog>
 
