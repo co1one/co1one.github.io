@@ -14,7 +14,7 @@ main:
         url: "https://z0ngqing.github.io/"
 
   - org: "BAAI"
-    org_url: "https://www.baai.ac.cn/"
+    org_url: "https://www.baai.ac.cn/en"
     logo: "/assets/img/info/baai.webp"
     logo_width: 188
     logo_height: 188
@@ -40,7 +40,7 @@ main:
         url: "https://hughw19.github.io/"
 
   - org: "PKU (EPIC Lab)"
-    org_url: "https://hughw19.github.io/"
+    org_url: "https://pku-epic.github.io/"
     logo: "/assets/img/info/PKU.webp"
     logo_width: 360
     logo_height: 360
@@ -53,7 +53,7 @@ main:
         url: "https://hughw19.github.io/"
 
   - org: "BAAI"
-    org_url: "https://www.baai.ac.cn/"
+    org_url: "https://www.baai.ac.cn/en"
     logo: "/assets/img/info/baai.webp"
     logo_width: 188
     logo_height: 188
@@ -64,7 +64,7 @@ main:
         url: "https://tellarin.com/borje/"
 
   - org: "BAAI"
-    org_url: "https://www.baai.ac.cn/"
+    org_url: "https://www.baai.ac.cn/en"
     logo: "/assets/img/info/baai.webp"
     logo_width: 188
     logo_height: 188

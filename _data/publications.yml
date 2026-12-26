@@ -11,6 +11,7 @@ main:
     award: "Spotlight Talk at RSS 2026 @ 4th Dexterous Manipulation · RSS 2026 @ RoboData"
     pdf: "https://arxiv.org/pdf/2606.06033"
     page: "https://research.beingbeyond.com/realdexumi"
+    related_project: "beingbeyond-u1"
     media_type: "image"
     image: "/assets/img/publications/realdexumi.webp"
     width: 1280
@@ -52,8 +53,8 @@ main:
       }
 
   - id: being-h07
-    title: "Being-H0.7: A Latent World-Action Model from Egocentric Videos"
-    authors: "Hao Luo, Wanpeng Zhang, Yicheng Feng, Sipeng Zheng, Haiweng Xu, Chaoyi Xu, Ziheng Xi, Yuhui Fu, Zongqing Lu†"
+    title: "Being-H0.7: A Latent World-Action Model with Jointly Aligned Reasoning"
+    authors: "Hao Luo*, Wanpeng Zhang*, Yicheng Feng*, Sipeng Zheng*, Haiweng Xu, Chaoyi Xu, Ziheng Xi, Yuhui Fu, Zongqing Lu†"
     year: 2026
     conference_short: "NeurIPS 2026"
     selected: true
@@ -69,7 +70,7 @@ main:
     height: 724
     bibtex: |
       @inproceedings{luo2026beingh07,
-        title     = {{Being-H0.7}: A Latent World-Action Model from Egocentric Videos},
+        title     = {{Being-H0.7}: A Latent World-Action Model with Jointly Aligned Reasoning},
         author    = {Hao Luo and Wanpeng Zhang and Yicheng Feng and Sipeng Zheng and Haiweng Xu and Chaoyi Xu and Ziheng Xi and Yuhui Fu and Zongqing Lu},
         booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
         year      = {2026},
@@ -79,7 +80,7 @@ main:
 
   - id: hdflow
     title: "HDFlow: Hierarchical Diffusion-Flow Planning for Long-horizon Tasks"
-    authors: "Gireesh Nandiraju, Yuanliang Ju, Chaoyi Xu, Weiheng Liu, Yuxuan Wan, He Wang†"
+    authors: "Nandiraju Gireesh*, Yuanliang Ju*, Chaoyi Xu, Weiheng Liu, Yuxuan Wan, He Wang†"
     year: 2026
     conference_short: "ICML 2026"
     selected: false
@@ -95,9 +96,9 @@ main:
     width: 1280
     height: 471
     bibtex: |
-      @inproceedings{nandiraju2026hdflow,
+      @inproceedings{gireesh2026hdflow,
         title     = {{HDFlow}: Hierarchical Diffusion-Flow Planning for Long-horizon Tasks},
-        author    = {Gireesh Nandiraju and Yuanliang Ju and Chaoyi Xu and Weiheng Liu and Yuxuan Wan and He Wang},
+        author    = {Nandiraju Gireesh and Yuanliang Ju and Chaoyi Xu and Weiheng Liu and Yuxuan Wan and He Wang},
         booktitle = {International Conference on Machine Learning (ICML)},
         year      = {2026},
         eprint    = {2605.04525},
@@ -106,7 +107,7 @@ main:
 
   - id: x-diffvla
     title: "X-DiffVLA: X-Embodied Diffusion Action Heads for Vision-Language-Action Models"
-    authors: "Boyu Li, Chaoyi Xu, Haoqi Yuan, Xinrun Xu, Börje F. Karlsson, Haoran Li, Zongqing Lu, Dongbin Zhao†"
+    authors: "Boyu Li, Chaoyi Xu, Haoqi Yuan, Xinrun Xu, Börje F. Karlsson, Dongbin Zhao, Haoran Li†, Zongqing Lu†"
     year: 2026
     conference_short: "RSS 2026"
     selected: false
@@ -120,9 +121,12 @@ main:
     bibtex: |
       @inproceedings{li2026xdiffvla,
         title     = {{X-DiffVLA}: X-Embodied Diffusion Action Heads for Vision-Language-Action Models},
-        author    = {Boyu Li and Chaoyi Xu and Haoqi Yuan and Xinrun Xu and B{\"o}rje F. Karlsson and Haoran Li and Zongqing Lu and Dongbin Zhao},
+        author    = {Boyu Li and Chaoyi Xu and Haoqi Yuan and Xinrun Xu and B{\"o}rje F. Karlsson and Dongbin Zhao and Haoran Li and Zongqing Lu},
         booktitle = {Robotics: Science and Systems (RSS)},
         year      = {2026},
+        doi       = {10.15607/RSS.2026.XXII.081},
+        eprint    = {2605.25044},
+        archivePrefix = {arXiv},
         url       = {https://www.roboticsproceedings.org/rss22/p081.pdf}
       }
 
@@ -134,6 +138,7 @@ main:
     selected: true
     topics:
       - "VLA & World Models"
+    award: "CoRL 2026 Oral"
     pdf: "https://arxiv.org/pdf/2601.12993"
     page: "https://research.beingbeyond.com/being-h05"
     code: "https://github.com/BeingBeyond/Being-H"
@@ -169,11 +174,11 @@ main:
     width: 1280
     height: 694
     bibtex: |
-      @article{zhang2026unitachand,
+      @article{zhang2025unitachand,
         title   = {{UniTacHand}: Unified Spatio-Tactile Representation for Human to Robotic Hand Skill Transfer},
         author  = {Chi Zhang and Penglin Cai and Haoqi Yuan and Chaoyi Xu and Zongqing Lu},
         journal = {arXiv preprint arXiv:2512.21233},
-        year    = {2026}
+        year    = {2025}
       }
 
   - id: demofungrasp
@@ -198,6 +203,7 @@ main:
         author    = {Chuan Mao and Haoqi Yuan and Ziye Huang and Chaoyi Xu and Kai Ma and Zongqing Lu},
         booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
         year      = {2026},
+        pages     = {986--995},
         eprint    = {2512.13380},
         archivePrefix = {arXiv}
       }
@@ -251,13 +257,17 @@ main:
         author  = {Yuhui Fu and Feiyang Xie and Chaoyi Xu and Jing Xiong and Haoqi Yuan and Zongqing Lu},
         journal = {IEEE Robotics and Automation Letters (RA-L)},
         year    = {2026},
+        volume  = {11},
+        number  = {4},
+        pages   = {4393--4400},
+        doi     = {10.1109/LRA.2026.3666395},
         eprint  = {2510.11258},
         archivePrefix = {arXiv}
       }
 
   - id: being-h0
     title: "Being-H0: Vision-Language-Action Pretraining from Large-Scale Human Videos"
-    authors: "Hao Luo*, Yicheng Feng*, Wanpeng Zhang*, Sipeng Zheng*, Ye Wang, Haoqi Yuan, Jiazheng Liu, Chaoyi Xu, Qin Jin, Zongqing Lu†"
+    authors: "Hao Luo*, Yicheng Feng*, Wanpeng Zhang*, Sipeng Zheng*, Ye Wang, Haoqi Yuan, Jiazheng Liu, Chaoyi Xu, Haiweng Xu, Qin Jin, Zongqing Lu†"
     year: 2026
     conference_short: "ICML 2026"
     selected: true
@@ -274,7 +284,7 @@ main:
     bibtex: |
       @inproceedings{luo2026beingh0,
         title     = {{Being-H0}: Vision-Language-Action Pretraining from Large-Scale Human Videos},
-        author    = {Hao Luo and Yicheng Feng and Wanpeng Zhang and Sipeng Zheng and Ye Wang and Haoqi Yuan and Jiazheng Liu and Chaoyi Xu and Qin Jin and Zongqing Lu},
+        author    = {Hao Luo and Yicheng Feng and Wanpeng Zhang and Sipeng Zheng and Ye Wang and Haoqi Yuan and Jiazheng Liu and Chaoyi Xu and Haiweng Xu and Qin Jin and Zongqing Lu},
         booktitle = {International Conference on Machine Learning (ICML)},
         year      = {2026},
         eprint    = {2507.15597},
@@ -303,12 +313,15 @@ main:
         author    = {Haoran Geng and Feishi Wang and Songlin Wei and Yuyang Li and Bangjun Wang and Boshi An and Charlie Tianyue Cheng and Haozhe Lou and Peihao Li and Yen-Jen Wang and Yutong Liang and Dylan Goetting and Chaoyi Xu and Haozhe Chen and Yuxi Qian and Yiran Geng and Jiageng Mao and Weikang Wan and Mingtong Zhang and Jiangran Lyu and Siheng Zhao and Jiazhao Zhang and Jialiang Zhang and Chengyang Zhao and Haoran Lu and Yufei Ding and Ran Gong and Yuran Wang and Yuxuan Kuang and Ruihai Wu and Baoxiong Jia and Carlo Sferrazza and Hao Dong and Siyuan Huang and Koushil Sreenath and Yue Wang and Jitendra Malik and Pieter Abbeel},
         booktitle = {Robotics: Science and Systems (RSS)},
         year      = {2025},
+        doi       = {10.15607/RSS.2025.XXI.022},
+        eprint    = {2504.18904},
+        archivePrefix = {arXiv},
         url       = {https://roboverseorg.github.io/static/pdfs/roboverse.pdf}
       }
 
   - id: dywa
     title: "DyWA: Dynamics-adaptive World Action Model for Generalizable Non-prehensile Manipulation"
-    authors: "Jiangran Lyu*, Ziming Li, Xuesong Shi, Chaoyi Xu, Yizhou Wang†, He Wang†"
+    authors: "Jiangran Lyu, Ziming Li, Xuesong Shi, Chaoyi Xu, Yizhou Wang†, He Wang†"
     year: 2025
     conference_short: "ICCV 2025"
     selected: false
@@ -317,6 +330,8 @@ main:
       - "Dexterous Manipulation"
     pdf: "https://arxiv.org/pdf/2503.16806"
     page: "https://pku-epic.github.io/DyWA/"
+    code: "https://github.com/jiangranlv/DyWA"
+    github_repo: "jiangranlv/DyWA"
     media_type: "video"
     image: "/assets/video/dywa_poster.webp"
     video_mp4: "/assets/video/dywa.mp4"
@@ -329,13 +344,15 @@ main:
         author    = {Jiangran Lyu and Ziming Li and Xuesong Shi and Chaoyi Xu and Yizhou Wang and He Wang},
         booktitle = {IEEE/CVF International Conference on Computer Vision (ICCV)},
         year      = {2025},
+        pages     = {11058--11068},
+        doi       = {10.1109/ICCV51701.2025.01029},
         eprint    = {2503.16806},
         archivePrefix = {arXiv}
       }
 
   - id: dune
     title: "DUNE: Sim2Real Transfer for Depth-based Navigation in Unstructured Dynamic Indoor Environments"
-    authors: "Chaoyi Xu*, Wen Liu†, Jilong Wang, Lei Ma, Fan Yin, Zhongliang Deng"
+    authors: "Chaoyi Xu, Wen Liu†, Jilong Wang, Lei Ma, Fan Yin, Zhongliang Deng"
     year: 2025
     conference_short: "ICASSP 2025"
     selected: false
@@ -352,12 +369,14 @@ main:
         author    = {Chaoyi Xu and Wen Liu and Jilong Wang and Lei Ma and Fan Yin and Zhongliang Deng},
         booktitle = {IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},
         year      = {2025},
+        pages     = {1--5},
+        doi       = {10.1109/ICASSP49660.2025.10890168},
         url       = {https://ieeexplore.ieee.org/document/10890168}
       }
 
   - id: quadwbg
     title: "QuadWBG: Generalizable Quadrupedal Whole-Body Grasping"
-    authors: "Jilong Wang*, Javokhirbek Rajabov*, Chaoyi Xu, Yiming Zheng, He Wang"
+    authors: "Jilong Wang*, Javokhirbek Rajabov*, Chaoyi Xu, Yiming Zheng, He Wang†"
     year: 2025
     conference_short: "ICRA 2025"
     selected: true
@@ -367,6 +386,7 @@ main:
     page: "https://quadwbg.github.io/"
     code: "https://github.com/javokhirajabov/quadwbg"
     github_repo: "javokhirajabov/quadwbg"
+    related_project: "galbot-quadwbg"
     media_type: "image"
     image: "/assets/img/publications/wholebody.webp"
     width: 1090
@@ -377,19 +397,22 @@ main:
         author    = {Jilong Wang and Javokhirbek Rajabov and Chaoyi Xu and Yiming Zheng and He Wang},
         booktitle = {IEEE International Conference on Robotics and Automation (ICRA)},
         year      = {2025},
+        pages     = {11675--11682},
+        doi       = {10.1109/ICRA55743.2025.11128027},
         eprint    = {2411.06782},
         archivePrefix = {arXiv}
       }
 
   - id: open6dor
     title: "Open6DOR: Benchmarking Open-instruction 6-DoF Object Rearrangement and A VLM-based Approach"
-    authors: "Yufei Ding*, Haoran Geng*, Chaoyi Xu, Xiaomeng Fang, Jiazhao Zhang, Qiyu Dai, Songlin Wei, Zhizheng Zhang, He Wang"
+    authors: "Yufei Ding*, Haoran Geng*, Chaoyi Xu, Xiaomeng Fang, Jiazhao Zhang, Songlin Wei, Qiyu Dai, Zhizheng Zhang, He Wang†"
     year: 2024
     conference_short: "IROS 2024"
     selected: false
     topics:
       - "Benchmarks & Agents"
-    award: "Oral Presentation at IROS 2024 · Oral at CVPR 2024 @ VLADA · Spotlight at ICRA 2024 @ 3D Manipulation"
+    award: "Oral Presentation at IROS 2024 · Oral at CVPR 2024 @ VLADR · Spotlight at ICRA 2024 @ 3D Manipulation"
+    pdf: "https://ieeexplore.ieee.org/document/10802733"
     page: "https://pku-epic.github.io/Open6DOR/"
     code: "https://github.com/Selina2023/Open6DOR"
     github_repo: "Selina2023/Open6DOR"
@@ -400,15 +423,17 @@ main:
     bibtex: |
       @inproceedings{ding2024open6dor,
         title     = {{Open6DOR}: Benchmarking Open-instruction {6-DoF} Object Rearrangement and A {VLM}-based Approach},
-        author    = {Yufei Ding and Haoran Geng and Chaoyi Xu and Xiaomeng Fang and Jiazhao Zhang and Qiyu Dai and Songlin Wei and Zhizheng Zhang and He Wang},
+        author    = {Yufei Ding and Haoran Geng and Chaoyi Xu and Xiaomeng Fang and Jiazhao Zhang and Songlin Wei and Qiyu Dai and Zhizheng Zhang and He Wang},
         booktitle = {IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
         year      = {2024},
+        pages     = {7359--7366},
+        doi       = {10.1109/IROS58592.2024.10802733},
         url       = {https://pku-epic.github.io/Open6DOR/}
       }
 
   - id: gamma
-    title: "GAMMA: Graspability-Aware Mobile Manipulation Policy Learning based on Online Grasping Pose Fusion"
-    authors: "Jiazhao Zhang*, Gireesh Nandiraju*, Jilong Wang, Xiaomeng Fang, Chaoyi Xu, Weiguang Chen, Liu Dai, He Wang"
+    title: "GAMMA: Graspability-Aware Mobile MAnipulation Policy Learning based on Online Grasping Pose Fusion"
+    authors: "Jiazhao Zhang*, Nandiraju Gireesh*, Jilong Wang, Xiaomeng Fang, Chaoyi Xu, Weiguang Chen, Liu Dai, He Wang†"
     year: 2024
     conference_short: "ICRA 2024"
     selected: false
@@ -426,17 +451,19 @@ main:
     height: 194
     bibtex: |
       @inproceedings{zhang2024gamma,
-        title     = {{GAMMA}: Graspability-Aware Mobile Manipulation Policy Learning based on Online Grasping Pose Fusion},
-        author    = {Jiazhao Zhang and Gireesh Nandiraju and Jilong Wang and Xiaomeng Fang and Chaoyi Xu and Weiguang Chen and Liu Dai and He Wang},
+        title     = {{GAMMA}: Graspability-Aware Mobile {MAnipulation} Policy Learning based on Online Grasping Pose Fusion},
+        author    = {Jiazhao Zhang and Nandiraju Gireesh and Jilong Wang and Xiaomeng Fang and Chaoyi Xu and Weiguang Chen and Liu Dai and He Wang},
         booktitle = {IEEE International Conference on Robotics and Automation (ICRA)},
         year      = {2024},
+        pages     = {1399--1405},
+        doi       = {10.1109/ICRA57147.2024.10610125},
         eprint    = {2309.15459},
         archivePrefix = {arXiv}
       }
 
   - id: gpa-lm-survey
     title: "A Survey on Game Playing Agents and Large Models: Methods, Applications, and Challenges"
-    authors: "Xinrun Xu*, Yuxin Wang, Chaoyi Xu, Ziluo Ding, Jiechuan Jiang, Zhiming Ding, Börje F. Karlsson"
+    authors: "Xinrun Xu, Yuxin Wang, Chaoyi Xu, Ziluo Ding, Jiechuan Jiang, Zhiming Ding, Börje F. Karlsson†"
     year: 2024
     conference_short: "arXiv 2024"
     selected: false

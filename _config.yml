@@ -14,7 +14,6 @@ email2: "chaoyi0027 (at) gmail.com"
 lang: "en-US"
 url: "https://co1one.github.io"
 baseurl: ""
-canonical: "https://co1one.github.io/"
 author:
   name: Chaoyi Xu
   twitter: chaoyi0027
@@ -46,7 +45,6 @@ apple_touch_icon: "/assets/img/info/apple-touch-icon.png"
 
 # Display Settings
 enable_footnote: true
-font: "Serif"
 
 # Plugins (GitHub Pages whitelisted)
 plugins:
@@ -71,5 +69,6 @@ exclude:
   - _theme
   - html_source_file
   - assets/img/trash
+  - scripts
 
 github: [metadata]
