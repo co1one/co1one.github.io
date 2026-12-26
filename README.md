@@ -6,9 +6,14 @@ Source repository for [https://co1one.github.io](https://co1one.github.io), buil
 
 ```text
 .
+├── .github/
+│   └── workflows/
+│       └── validate.yml       # Read-only CI build & static validation (no Pages deploy)
 ├── _config.yml                # Site metadata, profile info, SEO & build config
 ├── index.md                   # Homepage narrative (About Me, Openings) & section assembly
 ├── robots.txt                 # Search engine crawler & sitemap directives
+├── scripts/
+│   └── validate_site.py       # Static validator (YAML, media dimensions, fonts, built HTML)
 ├── _data/
 │   ├── publications.yml       # Structured publications list (topics, awards, links, BibTeX)
 │   ├── projects.yml           # Structured projects list (categories, links, media)
@@ -25,9 +30,10 @@ Source repository for [https://co1one.github.io](https://co1one.github.io), buil
 │   └── minimal-light.scss     # Unified light-theme design system
 └── assets/
     ├── css/style.scss         # Stylesheet entrypoint
+    ├── fonts/                 # Self-hosted Latin WOFF2 webfonts (Crimson Pro, Inter, Ubuntu Mono)
     ├── js/                    # Interactive scripts (site.js, life-carousel.js)
     ├── img/                   # Optimized WebP images & PNG/ICO favicons
-    │   ├── info/              # Avatar, WeChat QR, institution logos, favicons
+    │   ├── info/              # Avatar, 1200×630 og-card.png, WeChat QR, institution logos, favicons
     │   ├── publications/      # Publication teaser images (.webp)
     │   ├── projects/          # Project teaser images (.webp)
     │   └── life/              # Life carousel photos (.webp)
@@ -52,11 +58,14 @@ bundle exec jekyll serve --host 127.0.0.1 --port 4001 --no-watch
 
 Then open [http://127.0.0.1:4001](http://127.0.0.1:4001) (or run the default shorthand `bundle exec jekyll serve` to preview with live reload on [http://127.0.0.1:4000](http://127.0.0.1:4000)).
 
-To verify a clean static build matching GitHub Pages `--safe` mode:
+To verify a clean static build matching GitHub Pages `--safe` mode and run the integrity validator:
 
 ```bash
 bundle exec jekyll build --safe --destination /tmp/jekyll-site-preview
+python3 scripts/validate_site.py --site-dir /tmp/jekyll-site-preview --require-site
 ```
+
+You can also run `python3 scripts/validate_site.py` directly at any time (requires only Python 3 + `PyYAML`) to verify `_config.yml`, all `_data/*.yml` schemas, local media existence and `width`/`height` alignment, WOFF2 font binaries, and (when `_site/index.html` is present) HTML link/accessibility/ID integrity. GitHub Actions runs this same read-only check automatically via `.github/workflows/validate.yml` on pushes and pull requests without changing native GitHub Pages deployment.
 
 ## Content Updates
 
@@ -71,6 +80,7 @@ bundle exec jekyll build --safe --destination /tmp/jekyll-site-preview
 
 Keep the repository fast and lightweight by optimizing all new media before committing:
 
+- **Self-hosted webfonts & social preview card**: All site typography (`Crimson Pro` 400/600/700 + 400/600 italic, `Inter` 400/500/600, `Ubuntu Mono` 400; Latin subset static WOFF2, ~189 KB total) is self-hosted under `assets/fonts/` to eliminate external Google Fonts dependencies and improve first-paint reliability. Social link previews use the `1200×630` PNG card at `assets/img/info/og-card.png`.
 - **Static images (papers, projects, life photos)**: Resize to max width/long edge `1280px` and encode as `.webp` (`quality=84`). Keep institution logos under `360px` wide (preserving alpha transparency) and avatar around `480px` wide. Always record the exact `width` and `height` in `_data/*.yml` to prevent layout shift (CLS).
 - **Animated demos (avoid large GIFs)**: Convert GIFs/recordings to muted looping MP4 + WebM with a matching WebP poster under `assets/video/`:
 
