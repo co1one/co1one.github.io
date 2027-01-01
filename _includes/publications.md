@@ -224,20 +224,6 @@
           </p>
           {%- endif -%}
 
-          {%- if link.tldr and link.tldr != "" -%}
-          <p class="entry-card__tldr">{{ link.tldr }}</p>
-          {%- endif -%}
-
-          {%- if link.topics and link.topics.size > 0 -%}
-          <div class="entry-card__tags" aria-label="Topics">
-            {%- for tp in link.topics -%}
-              {%- if tp != "" -%}
-              <span class="topic-tag">{{ tp }}</span>
-              {%- endif -%}
-            {%- endfor -%}
-          </div>
-          {%- endif -%}
-
           <div class="entry-links">
             {%- if link.pdf and link.pdf != "" -%}
             <a href="{{ link.pdf }}" class="pill-btn" target="_blank" rel="noopener noreferrer">PDF</a>
@@ -341,31 +327,35 @@
           {%- if venue_text != "" -%}
           <p class="pub-venue-note">{{ venue_text }}</p>
           {%- endif -%}
-
-          {%- if link.bibtex and link.bibtex != "" -%}
-          <div class="bibtex-panel" id="bib-{{ pub_slug }}" hidden>
-            <div class="bibtex-panel__header">
-              <span class="bibtex-panel__title">BibTeX Citation</span>
-              <button
-                type="button"
-                class="pill-btn pill-btn--copy"
-                data-copy-target="bib-code-{{ pub_slug }}"
-                aria-label="Copy BibTeX for {{ link.title | escape }}">
-                <svg class="icon-svg icon-svg--copy" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                </svg>
-                <svg class="icon-svg icon-svg--check" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-                <span data-copy-label>Copy</span>
-              </button>
-            </div>
-            <pre class="bibtex-panel__code"><code id="bib-code-{{ pub_slug }}">{{ link.bibtex | strip | escape }}</code></pre>
-          </div>
-          {%- endif -%}
         </div>
       </div>
+
+      {%- if link.tldr and link.tldr != "" -%}
+      <p class="entry-card__tldr"><span class="entry-card__tldr-label">TL;DR</span> <span>{{ link.tldr }}</span></p>
+      {%- endif -%}
+
+      {%- if link.bibtex and link.bibtex != "" -%}
+      <div class="bibtex-panel" id="bib-{{ pub_slug }}" hidden>
+        <div class="bibtex-panel__header">
+          <span class="bibtex-panel__title">BibTeX Citation</span>
+          <button
+            type="button"
+            class="pill-btn pill-btn--copy"
+            data-copy-target="bib-code-{{ pub_slug }}"
+            aria-label="Copy BibTeX for {{ link.title | escape }}">
+            <svg class="icon-svg icon-svg--copy" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <svg class="icon-svg icon-svg--check" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span data-copy-label>Copy</span>
+          </button>
+        </div>
+        <pre class="bibtex-panel__code"><code id="bib-code-{{ pub_slug }}">{{ link.bibtex | strip | escape }}</code></pre>
+      </div>
+      {%- endif -%}
     </li>
     {%- endfor -%}
   </ol>
