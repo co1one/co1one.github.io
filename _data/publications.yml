@@ -6,7 +6,7 @@ main:
     year: 2026
     conference_short: "CoRL 2026"
     selected: true
-    tldr: "Shared dexterous hand with in-hand vision, fingertip tactile sensing, and a palm-side isomorphic glove for zero-gap cross-embodiment transfer."
+    tldr: "Wearable isomorphic dexterous interface for zero-gap cross-embodiment robot manipulation learning."
     topics:
       - "Dexterous Manipulation"
     award: "Spotlight Talk at RSS 2026 @ 4th Dexterous Manipulation · RSS 2026 @ RoboData"

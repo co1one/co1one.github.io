@@ -101,7 +101,7 @@ main:
     category: "Embodied Hardware"
     year: 2025
     time: "2024 – 2025"
-    selected: false
+    selected: true
     overview: "Developed a generalizable quadrupedal whole-body grasping system (QuadWBG) at Galbot for autonomous pick-and-place."
     website: "https://quadwbg.github.io/"
     patent: "/assets/files/CN119369391A.pdf"
