@@ -489,11 +489,11 @@ main:
     github_repo: "jiangranlv/DyWA"
     hf_models: "https://huggingface.co/Steve3zz/Dywa_abs_1view"
     media_type: "video"
-    image: "/assets/video/dywa_poster.webp"
-    video_mp4: "/assets/video/dywa.mp4"
-    video_webm: "/assets/video/dywa.webm"
-    width: 480
-    height: 360
+    image: "/assets/video/dywa_hd_poster.webp"
+    video_mp4: "/assets/video/dywa_hd.mp4"
+    video_webm: "/assets/video/dywa_hd.webm"
+    width: 800
+    height: 500
     bibtex: |
       @inproceedings{lyu2025dywa,
         title     = {{DyWA}: Dynamics-adaptive World Action Model for Generalizable Non-prehensile Manipulation},
@@ -601,11 +601,11 @@ main:
     code: "https://github.com/user432/gamma"
     github_repo: "user432/gamma"
     media_type: "video"
-    image: "/assets/video/2023_gamma_poster.webp"
-    video_mp4: "/assets/video/2023_gamma.mp4"
-    video_webm: "/assets/video/2023_gamma.webm"
-    width: 298
-    height: 194
+    image: "/assets/video/gamma_hd_poster.webp"
+    video_mp4: "/assets/video/gamma_hd.mp4"
+    video_webm: "/assets/video/gamma_hd.webm"
+    width: 800
+    height: 500
     bibtex: |
       @inproceedings{zhang2024gamma,
         title     = {{GAMMA}: Graspability-Aware Mobile {MAnipulation} Policy Learning based on Online Grasping Pose Fusion},
