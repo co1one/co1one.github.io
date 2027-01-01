@@ -51,9 +51,20 @@
     var isScrubbing = false;
     var isLightboxOpen = false;
     var userPaused = Boolean(motionQuery.matches);
+    var userExplicitlyResumed = false;
 
     function prefersReducedMotion() {
       return Boolean(motionQuery.matches);
+    }
+
+    function isAutoScrollPaused() {
+      if (userPaused) {
+        return true;
+      }
+      if (prefersReducedMotion() && !userExplicitlyResumed) {
+        return true;
+      }
+      return false;
     }
 
     function getMaxScroll() {
@@ -114,7 +125,7 @@
       if (!toggleButton) {
         return;
       }
-      var effectivelyPaused = userPaused || prefersReducedMotion();
+      var effectivelyPaused = isAutoScrollPaused();
       toggleButton.setAttribute("aria-pressed", effectivelyPaused ? "true" : "false");
       toggleButton.setAttribute(
         "aria-label",
@@ -324,8 +335,7 @@
     }
 
     function canAutoScroll() {
-      return !userPaused &&
-        !prefersReducedMotion() &&
+      return !isAutoScrollPaused() &&
         !isHovered &&
         !isFocused &&
         !isPointerDown &&
@@ -366,10 +376,18 @@
 
     if (toggleButton) {
       toggleButton.addEventListener("click", function () {
-        userPaused = !userPaused;
+        if (isAutoScrollPaused()) {
+          userPaused = false;
+          if (prefersReducedMotion()) {
+            userExplicitlyResumed = true;
+          }
+        } else {
+          userPaused = true;
+          userExplicitlyResumed = false;
+        }
         updateAutoScroll();
         if (liveRegion) {
-          liveRegion.textContent = userPaused ? "Slideshow paused" : "Slideshow resumed";
+          liveRegion.textContent = isAutoScrollPaused() ? "Slideshow paused" : "Slideshow resumed";
         }
       });
     }
@@ -565,20 +583,18 @@
 
     document.addEventListener("visibilitychange", updateAutoScroll);
 
+    function onMotionPreferenceChange() {
+      if (prefersReducedMotion()) {
+        userPaused = true;
+        userExplicitlyResumed = false;
+      }
+      updateAutoScroll();
+    }
+
     if (typeof motionQuery.addEventListener === "function") {
-      motionQuery.addEventListener("change", function () {
-        if (prefersReducedMotion()) {
-          userPaused = true;
-        }
-        updateAutoScroll();
-      });
+      motionQuery.addEventListener("change", onMotionPreferenceChange);
     } else if (typeof motionQuery.addListener === "function") {
-      motionQuery.addListener(function () {
-        if (prefersReducedMotion()) {
-          userPaused = true;
-        }
-        updateAutoScroll();
-      });
+      motionQuery.addListener(onMotionPreferenceChange);
     }
 
     updateProgress();

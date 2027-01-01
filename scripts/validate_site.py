@@ -772,12 +772,28 @@ class SiteValidator:
     # ------------------------------------------------------------------
     # Suite 3: Self-hosted fonts & OG social card
     # ------------------------------------------------------------------
+    REQUIRED_FONT_GLYPHS = (
+        (0x2020, "†"),
+        (0x00B7, "·"),
+        (0x2013, "–"),
+        (0x00F6, "ö"),
+    )
+
     def validate_static_assets(self) -> None:
         fonts_dir = self.root / "assets" / "fonts"
         if fonts_dir.is_dir():
             woff2_files = sorted(fonts_dir.glob("*.woff2"))
             if not woff2_files:
                 self.warn("assets/fonts/ exists but contains no .woff2 files")
+
+            ttfont_cls = None
+            try:
+                from fontTools.ttLib import TTFont  # type: ignore
+
+                ttfont_cls = TTFont
+            except Exception:
+                self.warn("fontTools/brotli not available; skipping WOFF2 glyph coverage checks")
+
             for wf in woff2_files:
                 self.stats["fonts_checked"] += 1
                 header = wf.read_bytes()[:4]
@@ -786,6 +802,26 @@ class SiteValidator:
                         f"assets/fonts/{wf.name}: invalid WOFF2 binary header {header!r} "
                         "(expected b'wOF2')"
                     )
+                    continue
+
+                if ttfont_cls is not None and wf.name.startswith(("crimson-pro-", "inter-", "ubuntu-mono-")):
+                    try:
+                        font = ttfont_cls(str(wf))
+                        cmap = font.getBestCmap() or {}
+                        font.close()
+                    except Exception as exc:
+                        self.error(f"assets/fonts/{wf.name}: failed to parse WOFF2 cmap: {exc}")
+                        continue
+
+                    missing = [
+                        f"{ch} (U+{cp:04X})"
+                        for cp, ch in self.REQUIRED_FONT_GLYPHS
+                        if cp not in cmap
+                    ]
+                    if missing:
+                        self.error(
+                            f"assets/fonts/{wf.name}: missing required glyph(s): {', '.join(missing)}"
+                        )
 
         og_card = self.root / "assets" / "img" / "info" / "og-card.png"
         if og_card.is_file():
@@ -841,8 +877,8 @@ class _SiteHTMLInspector(HTMLParser):
         "area": ("href",),
         "img": ("src",),
         "script": ("src",),
-        "source": ("src",),
-        "video": ("src", "poster"),
+        "source": ("src", "data-src"),
+        "video": ("src", "poster", "data-poster"),
         "audio": ("src",),
         "iframe": ("src",),
     }
@@ -864,6 +900,9 @@ class _SiteHTMLInspector(HTMLParser):
         self._in_jsonld = False
         self._jsonld_buf: list[str] = []
         self._jsonld_line = 0
+        self._in_lazy_video = False
+        self._lazy_video_sources = 0
+        self._lazy_video_line = 0
 
     def _check_site_file(self, url: str, ctx: str) -> None:
         u = url.strip()
@@ -939,6 +978,40 @@ class _SiteHTMLInspector(HTMLParser):
             if val is not None and val.strip():
                 self._check_site_file(val, f"_site/index.html:{line} <{tag_l} {attr_name}>")
 
+        # 5b. True lazy-loading check on demo videos
+        if tag_l == "video" and "data-autoplay-video" in attrs:
+            self._in_lazy_video = True
+            self._lazy_video_sources = 0
+            self._lazy_video_line = line
+            if "autoplay" in attrs:
+                self.v.error(
+                    f"_site/index.html:{line}: <video data-autoplay-video> must not set HTML autoplay attribute"
+                )
+            if (attrs.get("preload") or "").strip().lower() != "none":
+                self.v.error(
+                    f"_site/index.html:{line}: <video data-autoplay-video> should use preload=\"none\""
+                )
+            if "poster" in attrs and (attrs.get("poster") or "").strip():
+                self.v.error(
+                    f"_site/index.html:{line}: <video data-autoplay-video> should use data-poster instead of static poster"
+                )
+            if not (attrs.get("data-poster") or "").strip():
+                self.v.error(
+                    f"_site/index.html:{line}: <video data-autoplay-video> is missing data-poster"
+                )
+
+        if tag_l == "source" and self._in_lazy_video:
+            if (attrs.get("src") or "").strip():
+                self.v.error(
+                    f"_site/index.html:{line}: <source> inside <video data-autoplay-video> should use data-src instead of src"
+                )
+            if (attrs.get("data-src") or "").strip():
+                self._lazy_video_sources += 1
+            else:
+                self.v.error(
+                    f"_site/index.html:{line}: <source> inside <video data-autoplay-video> is missing data-src"
+                )
+
         # 6. Missing local file references on custom media data-* attributes
         for attr_name in self.DATA_LOCAL_ATTRS:
             val = attrs.get(attr_name)
@@ -964,7 +1037,15 @@ class _SiteHTMLInspector(HTMLParser):
             self._jsonld_buf.append(data)
 
     def handle_endtag(self, tag: str) -> None:
-        if tag.lower() == "script" and self._in_jsonld:
+        tag_l = tag.lower()
+        if tag_l == "video" and self._in_lazy_video:
+            if self._lazy_video_sources == 0:
+                self.v.error(
+                    f"_site/index.html:{self._lazy_video_line}: <video data-autoplay-video> has no <source data-src>"
+                )
+            self._in_lazy_video = False
+            self._lazy_video_sources = 0
+        if tag_l == "script" and self._in_jsonld:
             raw = "".join(self._jsonld_buf).strip()
             self._in_jsonld = False
             self._jsonld_buf = []

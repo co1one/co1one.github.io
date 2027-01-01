@@ -123,22 +123,21 @@
             {% if link.video_url and link.video_url != "" %}data-lightbox-external-url="{{ link.video_url | escape }}"{% endif %}>
             <video
               class="media-frame__media"
-              autoplay
               muted
               loop
               playsinline
               webkit-playsinline="true"
-              preload="metadata"
-              {% if img_src != "" %}poster="{{ img_src }}"{% endif %}
+              preload="none"
+              {% if img_src != "" %}data-poster="{{ img_src }}"{% endif %}
               width="{{ link.width | default: 800 }}"
               height="{{ link.height | default: 450 }}"
               data-autoplay-video
               aria-label="Demonstration video for {{ link.title | escape }}">
               {%- if mp4_src != "" -%}
-              <source src="{{ mp4_src }}" type="video/mp4">
+              <source data-src="{{ mp4_src }}" type="video/mp4">
               {%- endif -%}
               {%- if webm_src != "" -%}
-              <source src="{{ webm_src }}" type="video/webm">
+              <source data-src="{{ webm_src }}" type="video/webm">
               {%- endif -%}
             </video>
             <button

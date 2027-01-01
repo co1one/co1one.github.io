@@ -118,22 +118,21 @@
             {% if link.video_url and link.video_url != "" %}data-lightbox-external-url="{{ link.video_url | escape }}"{% endif %}>
             <video
               class="media-frame__media"
-              autoplay
               muted
               loop
               playsinline
               webkit-playsinline="true"
-              preload="metadata"
-              {% if img_src != "" %}poster="{{ img_src }}"{% endif %}
+              preload="none"
+              {% if img_src != "" %}data-poster="{{ img_src }}"{% endif %}
               width="{{ link.width | default: 800 }}"
               height="{{ link.height | default: 500 }}"
               data-autoplay-video
               aria-label="Demonstration video for {{ link.title | escape }}">
               {%- if mp4_src != "" -%}
-              <source src="{{ mp4_src }}" type="video/mp4">
+              <source data-src="{{ mp4_src }}" type="video/mp4">
               {%- endif -%}
               {%- if webm_src != "" -%}
-              <source src="{{ webm_src }}" type="video/webm">
+              <source data-src="{{ webm_src }}" type="video/webm">
               {%- endif -%}
             </video>
             <button
@@ -225,6 +224,10 @@
           </p>
           {%- endif -%}
 
+          {%- if link.tldr and link.tldr != "" -%}
+          <p class="entry-card__tldr">{{ link.tldr }}</p>
+          {%- endif -%}
+
           {%- if link.topics and link.topics.size > 0 -%}
           <div class="entry-card__tags" aria-label="Topics">
             {%- for tp in link.topics -%}
@@ -298,6 +301,7 @@
               href="{{ repo_href }}"
               target="_blank"
               rel="noopener noreferrer"
+              data-stars-badge
               aria-label="GitHub stars for {{ repo_slug | escape }}">
               <img
                 src="https://img.shields.io/github/stars/{{ repo_slug }}?style=social"
@@ -305,7 +309,8 @@
                 width="88"
                 height="20"
                 loading="lazy"
-                decoding="async">
+                decoding="async"
+                data-stars-img>
             </a>
             {%- endif -%}
           </div>

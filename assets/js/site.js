@@ -56,6 +56,7 @@
 
   function flashCopiedButton(button, successText, announcement) {
     var labelEl = button.querySelector("[data-copy-label]");
+    var nestedIconBtn = button.classList.contains("icon-copy-btn") ? null : button.querySelector(".icon-copy-btn");
     var originalText = labelEl ? (labelEl.getAttribute("data-orig-text") || labelEl.textContent) : "";
 
     if (labelEl && !labelEl.getAttribute("data-orig-text")) {
@@ -63,6 +64,9 @@
     }
 
     button.classList.add("is-copied");
+    if (nestedIconBtn) {
+      nestedIconBtn.classList.add("is-copied");
+    }
     if (labelEl && successText) {
       labelEl.textContent = successText;
     }
@@ -76,6 +80,9 @@
     }
     button._copyResetTimer = window.setTimeout(function () {
       button.classList.remove("is-copied");
+      if (nestedIconBtn) {
+        nestedIconBtn.classList.remove("is-copied");
+      }
       if (labelEl) {
         labelEl.textContent = originalText;
       }
@@ -137,6 +144,7 @@
 
   var tocLinks = Array.prototype.slice.call(document.querySelectorAll("[data-toc-link]"));
   var mobileTocList = document.querySelector("[data-mobile-toc-list]");
+  var desktopSidebarToc = document.querySelector(".sidebar-toc");
   var sectionIds = ["about-me", "moments", "openings", "publications", "projects", "experience"];
   var trackedSections = sectionIds
     .map(function (id) { return document.getElementById(id); })
@@ -152,6 +160,24 @@
         link.removeAttribute("aria-current");
       }
     });
+
+    if (desktopSidebarToc) {
+      var activeDesktopLink = desktopSidebarToc.querySelector('[data-toc-link="' + activeId + '"]');
+      var sidebarEl = desktopSidebarToc.closest(".site-sidebar");
+      if (
+        activeDesktopLink &&
+        sidebarEl &&
+        activeDesktopLink.offsetParent !== null &&
+        sidebarEl.scrollHeight > sidebarEl.clientHeight + 1 &&
+        typeof activeDesktopLink.scrollIntoView === "function"
+      ) {
+        var linkRect = activeDesktopLink.getBoundingClientRect();
+        var sbRect = sidebarEl.getBoundingClientRect();
+        if (linkRect.top < sbRect.top || linkRect.bottom > sbRect.bottom) {
+          activeDesktopLink.scrollIntoView({ block: "nearest", inline: "nearest" });
+        }
+      }
+    }
 
     if (mobileTocList) {
       var activeMobileLink = mobileTocList.querySelector('[data-toc-link="' + activeId + '"]');
@@ -648,15 +674,37 @@
     item.button.setAttribute("aria-label", showPaused ? item.playLabel : item.pauseLabel);
   }
 
+  function hydrateVideoSources(video) {
+    var changed = false;
+    var dataPoster = video.getAttribute("data-poster");
+    if (dataPoster && !video.getAttribute("poster")) {
+      video.setAttribute("poster", dataPoster);
+    }
+    var sources = video.querySelectorAll("source[data-src]");
+    for (var i = 0; i < sources.length; i++) {
+      var srcEl = sources[i];
+      var lazySrc = srcEl.getAttribute("data-src");
+      if (lazySrc && !srcEl.getAttribute("src")) {
+        srcEl.setAttribute("src", lazySrc);
+        changed = true;
+      }
+    }
+    return changed;
+  }
+
   function ensurePreloaded(item) {
     if (!item) {
       return;
     }
     var video = item.video;
+    var sourcesHydrated = hydrateVideoSources(video);
     if (video.preload !== "auto") {
       video.preload = "auto";
     }
-    if (video.readyState === 0 && video.networkState !== 2 && !item.loadRequested && !item.playPending) {
+    if (
+      sourcesHydrated ||
+      (video.readyState === 0 && video.networkState !== 2 && !item.loadRequested && !item.playPending)
+    ) {
       item.loadRequested = true;
       try {
         video.load();
@@ -825,8 +873,8 @@
       return;
     }
     videoMap.forEach(function (item) {
-      var inPreloadZone = isWithinMargin(item.video, 600);
-      var inPlayZone = isWithinMargin(item.video, 200);
+      var inPreloadZone = isWithinMargin(item.video, 650);
+      var inPlayZone = isWithinMargin(item.video, 220);
       item.inView = inPlayZone;
 
       if (inPreloadZone) {
@@ -868,7 +916,7 @@
         pauseLabel: pauseLabel,
         playLabel: playLabel,
         userPaused: false,
-        inView: isWithinMargin(video, 200),
+        inView: isWithinMargin(video, 220),
         loadRequested: false,
         playPending: false,
         autoplayBlocked: false,
@@ -905,7 +953,7 @@
           syncVideoButton(entry);
           return;
         }
-        if (!entry.inView && !isWithinMargin(video, 200)) {
+        if (!entry.inView && !isWithinMargin(video, 220)) {
           pauseProgrammatically(entry);
           return;
         }
@@ -922,7 +970,7 @@
         syncVideoButton(entry);
       });
 
-      if (isWithinMargin(video, 600)) {
+      if (isWithinMargin(video, 650)) {
         ensurePreloaded(entry);
       }
       if (entry.inView) {
@@ -945,7 +993,7 @@
             }
           }
         });
-      }, { rootMargin: "600px 0px", threshold: 0 });
+      }, { rootMargin: "650px 0px", threshold: 0 });
 
       var videoObserver = new IntersectionObserver(function (entries) {
         entries.forEach(function (ioEntry) {
@@ -962,7 +1010,7 @@
             }
           }
         });
-      }, { rootMargin: "200px 0px", threshold: 0.01 });
+      }, { rootMargin: "220px 0px", threshold: 0.01 });
 
       videoMap.forEach(function (item) {
         preloadObserver.observe(item.video);
@@ -1217,8 +1265,8 @@
         typeof lbVideo.canPlayType === "function" &&
         lbVideo.canPlayType("video/mp4") !== ""
       );
-      var initialSrc = canPlayMp4 ? mp4 : (mp4 || webm);
-      var fallbackSrc = (initialSrc === mp4 && webm) ? webm : "";
+      var initialSrc = canPlayMp4 ? (mp4 || webm) : (webm || mp4);
+      var fallbackSrc = initialSrc === mp4 ? webm : (initialSrc === webm ? mp4 : "");
       var usedFallback = false;
 
       function attemptPlay() {
@@ -1426,13 +1474,165 @@
   }
 
   /* ========================================================================
-     8. Lazy-Loaded Visitor Map (IntersectionObserver, eliminates sync block)
+     8. Live GitHub Stars Badge Fallback (Compact Broken-Star Placeholder)
+     ======================================================================== */
+
+  var starsImages = document.querySelectorAll("[data-stars-img]");
+
+  if (starsImages.length) {
+    function showStarsFallback(img) {
+      if (!img) {
+        return;
+      }
+      var badge = img.closest("[data-stars-badge]");
+      if (!badge || badge.getAttribute("data-stars-fallback-applied") === "true") {
+        return;
+      }
+      badge.setAttribute("data-stars-fallback-applied", "true");
+      badge.classList.add("is-fallback");
+      badge.setAttribute("title", "GitHub stars badge failed to load — click to open repo");
+      img.hidden = true;
+
+      var fallback = document.createElement("span");
+      fallback.className = "github-stars-fallback";
+      fallback.setAttribute("aria-hidden", "true");
+      fallback.innerHTML =
+        '<svg viewBox="0 0 20 16" width="16" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+        '<path d="M10 2.2l1.85 3.75 4.14.6-3 2.92.71 4.12L10 11.65 6.3 13.59l.71-4.12-3-2.92 4.14-.6L10 2.2z" opacity="0.55"></path>' +
+        '<line x1="3.5" y1="13.5" x2="16.5" y2="2.5"></line>' +
+        "</svg>";
+      badge.appendChild(fallback);
+    }
+
+    function restoreStarsImage(img) {
+      if (!img || img.naturalWidth <= 0) {
+        return;
+      }
+      var badge = img.closest("[data-stars-badge]");
+      if (!badge || badge.getAttribute("data-stars-fallback-applied") !== "true") {
+        return;
+      }
+      badge.removeAttribute("data-stars-fallback-applied");
+      badge.classList.remove("is-fallback");
+      badge.removeAttribute("title");
+      img.hidden = false;
+      var existing = badge.querySelector(".github-stars-fallback");
+      if (existing && existing.parentNode) {
+        existing.parentNode.removeChild(existing);
+      }
+    }
+
+    starsImages.forEach(function (img) {
+      img.addEventListener("error", function () {
+        showStarsFallback(img);
+      });
+      img.addEventListener("load", function () {
+        restoreStarsImage(img);
+      });
+      if (img.complete && img.naturalWidth === 0) {
+        showStarsFallback(img);
+      }
+    });
+  }
+
+  /* ========================================================================
+     9. Lazy-Loaded Visitor Map (IntersectionObserver + Offline Fallback Card)
      ======================================================================== */
 
   var mapContainer = document.querySelector("[data-visitor-map]");
 
   if (mapContainer) {
     var mapLoaded = false;
+    var mapFallbackShown = false;
+    var mapTimeoutId = null;
+    var mapMutationObserver = null;
+
+    function hasRenderedMapContent() {
+      var nodes = mapContainer.querySelectorAll("iframe, canvas, img, svg");
+      for (var i = 0; i < nodes.length; i++) {
+        var node = nodes[i];
+        if (node.closest && (node.closest(".visitor-map__fallback") || node.closest("noscript"))) {
+          continue;
+        }
+        if (node.tagName.toLowerCase() === "img") {
+          if (node.complete && node.naturalWidth > 0) {
+            return true;
+          }
+          continue;
+        }
+        var rect = node.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function removeMapPlaceholder() {
+      var placeholder = mapContainer.querySelector(".visitor-map__placeholder");
+      if (placeholder && placeholder.parentNode) {
+        placeholder.parentNode.removeChild(placeholder);
+      }
+    }
+
+    function cleanupMapWatchers() {
+      if (mapTimeoutId !== null) {
+        window.clearTimeout(mapTimeoutId);
+        mapTimeoutId = null;
+      }
+      if (mapMutationObserver) {
+        mapMutationObserver.disconnect();
+        mapMutationObserver = null;
+      }
+    }
+
+    function checkMapReady() {
+      if (mapFallbackShown) {
+        return true;
+      }
+      if (hasRenderedMapContent()) {
+        cleanupMapWatchers();
+        removeMapPlaceholder();
+        return true;
+      }
+      return false;
+    }
+
+    function showVisitorMapFallback() {
+      if (mapFallbackShown || checkMapReady()) {
+        return;
+      }
+      mapFallbackShown = true;
+      cleanupMapWatchers();
+      removeMapPlaceholder();
+
+      var fallbackUrl = mapContainer.getAttribute("data-map-fallback-url") || "https://mapmyvisitors.com/web/1c8ke";
+      var card = document.createElement("div");
+      card.className = "visitor-map__fallback";
+      card.setAttribute("role", "status");
+      card.innerHTML =
+        '<svg class="visitor-map__fallback-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+        '<circle cx="12" cy="12" r="9"></circle>' +
+        '<path d="M3.6 9h16.8"></path>' +
+        '<path d="M3.6 15h16.8"></path>' +
+        '<path d="M12 3a14 14 0 0 0 0 18"></path>' +
+        '<path d="M12 3a14 14 0 0 1 0 18"></path>' +
+        '<line x1="3" y1="21" x2="21" y2="3" stroke-width="2"></line>' +
+        "</svg>" +
+        '<p class="visitor-map__fallback-text">Visitor map failed to load (blocked or network unavailable)</p>';
+
+      if (fallbackUrl) {
+        var link = document.createElement("a");
+        link.className = "visitor-map__fallback-link";
+        link.href = fallbackUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "View on MapMyVisitors";
+        card.appendChild(link);
+      }
+
+      mapContainer.appendChild(card);
+    }
 
     function injectVisitorMap() {
       if (mapLoaded) {
@@ -1441,13 +1641,32 @@
       mapLoaded = true;
 
       var src = mapContainer.getAttribute("data-map-src");
-      var fallbackImg = mapContainer.getAttribute("data-map-fallback-img");
-      var fallbackUrl = mapContainer.getAttribute("data-map-fallback-url");
-      var placeholder = mapContainer.querySelector(".visitor-map__placeholder");
-
       if (!src) {
+        showVisitorMapFallback();
         return;
       }
+
+      var placeholder = mapContainer.querySelector(".visitor-map__placeholder");
+      if (placeholder) {
+        placeholder.textContent = "Loading visitor map…";
+      }
+
+      if ("MutationObserver" in window) {
+        mapMutationObserver = new MutationObserver(function () {
+          checkMapReady();
+        });
+        mapMutationObserver.observe(mapContainer, { childList: true, subtree: true });
+      }
+
+      mapContainer.addEventListener("load", function () {
+        checkMapReady();
+      }, true);
+
+      mapTimeoutId = window.setTimeout(function () {
+        if (!checkMapReady()) {
+          showVisitorMapFallback();
+        }
+      }, 6000);
 
       var script = document.createElement("script");
       script.type = "text/javascript";
@@ -1456,29 +1675,13 @@
       script.src = src;
 
       script.onload = function () {
-        if (placeholder && placeholder.parentNode) {
-          placeholder.parentNode.removeChild(placeholder);
-        }
+        window.setTimeout(function () {
+          checkMapReady();
+        }, 300);
       };
 
       script.onerror = function () {
-        if (placeholder && placeholder.parentNode) {
-          placeholder.parentNode.removeChild(placeholder);
-        }
-        if (fallbackImg && fallbackUrl) {
-          var link = document.createElement("a");
-          link.href = fallbackUrl;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          var img = document.createElement("img");
-          img.src = fallbackImg;
-          img.alt = "Visitor location map";
-          img.width = 300;
-          img.height = 150;
-          img.loading = "lazy";
-          link.appendChild(img);
-          mapContainer.appendChild(link);
-        }
+        showVisitorMapFallback();
       };
 
       mapContainer.appendChild(script);
