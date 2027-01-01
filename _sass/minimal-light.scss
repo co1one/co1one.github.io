@@ -1308,6 +1308,15 @@ hr {
   color: #ffffff;
 }
 
+.pill-btn--hf svg {
+  color: #b45309;
+  flex-shrink: 0;
+}
+
+.pill-btn--hf:hover svg {
+  color: #ffffff;
+}
+
 .pill-btn--internal {
   border-color: #b6d0e8;
   background-color: #f0f6fc;

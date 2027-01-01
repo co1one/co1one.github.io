@@ -146,6 +146,7 @@ main:
     page: "https://research.beingbeyond.com/being-h05"
     code: "https://github.com/BeingBeyond/Being-H"
     github_repo: "BeingBeyond/Being-H"
+    hf_models: "https://huggingface.co/collections/BeingBeyond/being-h05"
     media_type: "image"
     image: "/assets/img/publications/beingh05_arch_nar.webp"
     width: 1280
@@ -171,6 +172,7 @@ main:
     pdf: "https://arxiv.org/pdf/2610.23888"
     code: "https://github.com/Aurora-Xiong/MoDex"
     github_repo: "Aurora-Xiong/MoDex"
+    hf_models: "https://huggingface.co/jingxiong/MoDex"
     media_type: "image"
     image: "/assets/img/publications/modex.webp"
     width: 1280
@@ -282,6 +284,8 @@ main:
     page: "https://beingbeyond.github.io/Being-H0/"
     code: "https://github.com/BeingBeyond/Being-H0"
     github_repo: "BeingBeyond/Being-H0"
+    hf_models: "https://huggingface.co/collections/BeingBeyond/being-h0"
+    hf_dataset: "https://huggingface.co/datasets/BeingBeyond/h0_post_train_db_2508"
     media_type: "image"
     image: "/assets/img/publications/beingh0.webp"
     width: 1280
@@ -355,6 +359,8 @@ main:
     page: "https://research.beingbeyond.com/ttp"
     code: "https://github.com/BeingBeyond/TTP"
     github_repo: "BeingBeyond/TTP"
+    hf_models: "https://huggingface.co/BeingBeyond/TTP"
+    hf_dataset: "https://huggingface.co/datasets/BeingBeyond/H-Tac_Sample"
     media_type: "image"
     image: "/assets/img/publications/ttp.webp"
     width: 1280
@@ -451,6 +457,7 @@ main:
     page: "https://roboverseorg.github.io/"
     code: "https://github.com/RoboVerseOrg/RoboVerse"
     github_repo: "RoboVerseOrg/RoboVerse"
+    hf_dataset: "https://huggingface.co/datasets/RoboVerseOrg/roboverse_data"
     media_type: "image"
     image: "/assets/img/publications/roboverse.webp"
     width: 1280
@@ -480,6 +487,7 @@ main:
     page: "https://pku-epic.github.io/DyWA/"
     code: "https://github.com/jiangranlv/DyWA"
     github_repo: "jiangranlv/DyWA"
+    hf_models: "https://huggingface.co/Steve3zz/Dywa_abs_1view"
     media_type: "video"
     image: "/assets/video/dywa_poster.webp"
     video_mp4: "/assets/video/dywa.mp4"

@@ -237,6 +237,28 @@
             <a href="{{ link.code }}" class="pill-btn" target="_blank" rel="noopener noreferrer">Code</a>
             {%- endif -%}
 
+            {%- if link.hf_models and link.hf_models != "" -%}
+            <a href="{{ link.hf_models }}" class="pill-btn pill-btn--hf" target="_blank" rel="noopener noreferrer" title="Model checkpoints on Hugging Face">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+              </svg>
+              {{ link.hf_models_label | default: "Models" }}
+            </a>
+            {%- endif -%}
+
+            {%- if link.hf_dataset and link.hf_dataset != "" -%}
+            <a href="{{ link.hf_dataset }}" class="pill-btn pill-btn--hf" target="_blank" rel="noopener noreferrer" title="Dataset on Hugging Face">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+              </svg>
+              {{ link.hf_dataset_label | default: "Dataset" }}
+            </a>
+            {%- endif -%}
+
             {%- if link.bibtex and link.bibtex != "" -%}
             <button
               type="button"

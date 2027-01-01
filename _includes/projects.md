@@ -56,6 +56,22 @@
     {%- assign proj_slug = link.id | default: forloop.index | append: "" | slugify -%}
     {%- assign site_url = link.website | default: link.links.website -%}
     {%- assign code_url = link.code | default: link.links.github -%}
+    {%- assign has_extra_links = false -%}
+    {%- assign first_extra_url = "" -%}
+    {%- if link.extra_links -%}
+      {%- for extra in link.extra_links -%}
+        {%- if extra.url and extra.url != "" -%}
+          {%- assign has_extra_links = true -%}
+          {%- if first_extra_url == "" -%}
+            {%- if extra.url contains "://" -%}
+              {%- assign first_extra_url = extra.url -%}
+            {%- else -%}
+              {%- assign first_extra_url = extra.url | remove_first: "./" | relative_url -%}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
     {%- assign pdf_url = "" -%}
     {%- if link.pdf and link.pdf != "" -%}
       {%- if link.pdf contains "://" -%}
@@ -84,6 +100,7 @@
     {%- assign title_url = pdf_url -%}
     {%- if title_url == "" and site_url and site_url != "" -%}{%- assign title_url = site_url -%}{%- endif -%}
     {%- if title_url == "" and code_url and code_url != "" -%}{%- assign title_url = code_url -%}{%- endif -%}
+    {%- if title_url == "" and first_extra_url != "" -%}{%- assign title_url = first_extra_url -%}{%- endif -%}
     {%- if title_url == "" and link.video_url and link.video_url != "" -%}{%- assign title_url = link.video_url -%}{%- endif -%}
     {%- if title_url == "" and problem_url != "" -%}{%- assign title_url = problem_url -%}{%- endif -%}
     {%- if title_url == "" and patent_url != "" -%}{%- assign title_url = patent_url -%}{%- endif -%}
@@ -274,7 +291,7 @@
           </div>
           {%- endif -%}
 
-          {%- if link.video_url or site_url or code_url or pdf_url != "" or problem_url != "" or patent_url != "" or (link.related_pub and link.related_pub != "") -%}
+          {%- if link.video_url or site_url or code_url or has_extra_links or pdf_url != "" or problem_url != "" or patent_url != "" or (link.related_pub and link.related_pub != "") -%}
           <div class="entry-links">
             {%- if link.video_url and link.video_url != "" -%}
             <a href="{{ link.video_url }}" class="pill-btn pill-btn--video" target="_blank" rel="noopener noreferrer">
@@ -290,7 +307,20 @@
             {%- endif -%}
 
             {%- if code_url and code_url != "" -%}
-            <a href="{{ code_url }}" class="pill-btn" target="_blank" rel="noopener noreferrer">Code</a>
+            <a href="{{ code_url }}" class="pill-btn" target="_blank" rel="noopener noreferrer">{{ link.code_label | default: "Code" }}</a>
+            {%- endif -%}
+
+            {%- if has_extra_links -%}
+              {%- for extra in link.extra_links -%}
+                {%- if extra.url and extra.url != "" -%}
+                  {%- if extra.url contains "://" -%}
+                    {%- assign extra_href = extra.url -%}
+                  {%- else -%}
+                    {%- assign extra_href = extra.url | remove_first: "./" | relative_url -%}
+                  {%- endif -%}
+            <a href="{{ extra_href }}" class="pill-btn" target="_blank" rel="noopener noreferrer">{{ extra.label | default: "Link" }}</a>
+                {%- endif -%}
+              {%- endfor -%}
             {%- endif -%}
 
             {%- if pdf_url != "" -%}

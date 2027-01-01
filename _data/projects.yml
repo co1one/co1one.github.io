@@ -29,6 +29,11 @@ main:
     overview: "Built the world's first desktop robotic system combining a dexterous hand, robotic arm, and active vision, designed for seamless integration with advanced embodied AI algorithms."
     video_url: "https://www.youtube.com/watch?v=XRCcJAU84yA"
     website: "https://beingbeyond.com/products/d1/"
+    code: "https://github.com/BeingBeyond/Beingbeyond_D1"
+    code_label: "SDK"
+    extra_links:
+      - label: "Edu SDK"
+        url: "https://github.com/BeingBeyond/Beingbeyond_D1_edu"
     media_type: "video"
     image: "/assets/video/d1_teleop_hd_poster.webp"
     video_mp4: "/assets/video/d1_teleop_hd.mp4"
@@ -43,6 +48,7 @@ main:
     time: "2025"
     selected: false
     overview: "Built a full-body humanoid teleoperation system by integrating the Homie exoskeleton with a custom 2-DOF head. The system enables real-time mapping of human upper-body motion to a humanoid robot, supporting head-aligned visual feedback and intuitive control."
+    code: "https://github.com/co1one/open_2DOF_robot_head"
     media_type: "video"
     image: "/assets/video/g1_teleop2_poster.webp"
     video_mp4: "/assets/video/g1_teleop2.mp4"
@@ -86,12 +92,30 @@ main:
     time: "2025"
     selected: false
     overview: "A teleoperation system leveraging smartphone sensor signals. Motion sensors control the end-effector's orientation, while on-screen buttons manage translation, enabling an intuitive control experience."
+    code: "https://github.com/co1one/teleop_app"
     media_type: "video"
     image: "/assets/video/teleop_smartphone_poster.webp"
     video_mp4: "/assets/video/teleop_smartphone.mp4"
     video_webm: "/assets/video/teleop_smartphone.webm"
     width: 800
     height: 450
+
+  - id: open-adaptive-2finger-gripper
+    title: "Open Adaptive 2-Finger Gripper"
+    category: "Open-Source"
+    year: 2025
+    time: "2025"
+    selected: false
+    overview: "An open-source, 3D-printable adaptive 2-finger gripper for robotics research, built around DYNAMIXEL XL330/XC330 servos with STEP CAD models, BOM, and an optional Unitree G1 mounting flange (used in DemoHLM)."
+    code: "https://github.com/co1one/open_adaptive_2finger_gripper"
+    related_pub: "demohlm"
+    notes:
+      - "STEP CAD & BOM"
+      - "CC BY-NC 4.0"
+    media_type: "image"
+    image: "/assets/img/projects/open_adaptive_gripper.webp"
+    width: 878
+    height: 960
 
   - id: galbot-quadwbg
     title: "Quadrupedal Whole-Body Grasping System (Galbot)"
