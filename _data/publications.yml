@@ -6,6 +6,7 @@ main:
     year: 2026
     conference_short: "CoRL 2026"
     selected: true
+    tldr: "Shared dexterous hand with in-hand vision, fingertip tactile sensing, and a palm-side isomorphic glove for zero-gap cross-embodiment transfer."
     topics:
       - "Dexterous Manipulation"
     award: "Spotlight Talk at RSS 2026 @ 4th Dexterous Manipulation · RSS 2026 @ RoboData"
@@ -58,6 +59,7 @@ main:
     year: 2026
     conference_short: "NeurIPS 2026"
     selected: true
+    tldr: "Latent world-action model with jointly aligned reasoning trained from egocentric human videos."
     topics:
       - "VLA & WAM"
     pdf: "https://arxiv.org/pdf/2605.00078"
@@ -136,6 +138,7 @@ main:
     year: 2026
     conference_short: "CoRL 2026"
     selected: true
+    tldr: "Scales human-centric robot pretraining for cross-embodiment generalization across diverse robotic platforms."
     topics:
       - "VLA & WAM"
     award: "CoRL 2026 Oral (Top 1%)"
@@ -272,6 +275,7 @@ main:
     year: 2026
     conference_short: "ICML 2026"
     selected: true
+    tldr: "Pretrains vision-language-action policies on large-scale human hand-manipulation videos for dexterous robot transfer."
     topics:
       - "VLA & WAM"
     pdf: "https://arxiv.org/pdf/2507.15597"
@@ -524,6 +528,7 @@ main:
     year: 2025
     conference_short: "ICRA 2025"
     selected: true
+    tldr: "Generalizable quadrupedal whole-body grasping system combining 5D locomotion control with reachability-guided planning."
     topics:
       - "Whole-Body"
     pdf: "https://arxiv.org/pdf/2411.06782"
