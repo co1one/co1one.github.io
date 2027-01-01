@@ -106,7 +106,7 @@ main:
     year: 2025
     time: "2025"
     selected: false
-    overview: "An open-source, 3D-printable adaptive 2-finger gripper for robotic manipulation, compatible with Unitree G1."
+    overview: "An open-source, 3D-printable adaptive 2-finger gripper."
     code: "https://github.com/co1one/open_adaptive_2finger_gripper"
     related_pub: "demohlm"
     media_type: "image"
