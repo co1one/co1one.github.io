@@ -12,6 +12,7 @@ main:
     award: "Spotlight Talk at RSS 2026 @ 4th Dexterous Manipulation · RSS 2026 @ RoboData"
     pdf: "https://arxiv.org/pdf/2606.06033"
     page: "https://research.beingbeyond.com/realdexumi"
+    video_url: "https://www.youtube.com/watch?v=SfILwoSGICw"
     related_project: "beingbeyond-u1"
     media_type: "image"
     image: "/assets/img/publications/realdexumi.webp"
@@ -66,6 +67,7 @@ main:
     page: "https://research.beingbeyond.com/being-h07"
     code: "https://github.com/BeingBeyond/Being-H"
     github_repo: "BeingBeyond/Being-H"
+    video_url: "https://www.youtube.com/watch?v=T6uEFSvBFDM"
     media_type: "image"
     image: "/assets/img/publications/h07.webp"
     width: 1280
@@ -227,9 +229,9 @@ main:
     code: "https://github.com/BeingBeyond/DemoGrasp"
     github_repo: "BeingBeyond/DemoGrasp"
     media_type: "image"
-    image: "/assets/img/publications/demograsp.webp"
-    width: 1075
-    height: 1026
+    image: "/assets/img/publications/demograsp_overview.webp"
+    width: 1280
+    height: 593
     bibtex: |
       @inproceedings{yuan2026demograsp,
         title     = {{DemoGrasp}: Universal Dexterous Grasping from a Single Demonstration},
@@ -254,9 +256,9 @@ main:
     code: "https://github.com/BeingBeyond/DemoHLM"
     github_repo: "BeingBeyond/DemoHLM"
     media_type: "image"
-    image: "/assets/img/publications/demohlm.webp"
+    image: "/assets/img/publications/demohlm_clean.webp"
     width: 1280
-    height: 1208
+    height: 564
     bibtex: |
       @article{fu2026demohlm,
         title   = {{DemoHLM}: From One Demonstration to Generalizable Humanoid Loco-Manipulation},
@@ -457,6 +459,7 @@ main:
     page: "https://roboverseorg.github.io/"
     code: "https://github.com/RoboVerseOrg/RoboVerse"
     github_repo: "RoboVerseOrg/RoboVerse"
+    video_url: "https://www.youtube.com/watch?v=tmZ21mdXa5A"
     hf_dataset: "https://huggingface.co/datasets/RoboVerseOrg/roboverse_data"
     media_type: "image"
     image: "/assets/img/publications/roboverse.webp"
@@ -543,6 +546,7 @@ main:
     page: "https://quadwbg.github.io/"
     code: "https://github.com/javokhirajabov/quadwbg"
     github_repo: "javokhirajabov/quadwbg"
+    video_url: "https://www.youtube.com/watch?v=kWagQ3en4Vs"
     related_project: "galbot-quadwbg"
     media_type: "image"
     image: "/assets/img/publications/wholebody.webp"
@@ -573,6 +577,7 @@ main:
     page: "https://pku-epic.github.io/Open6DOR/"
     code: "https://github.com/Selina2023/Open6DOR"
     github_repo: "Selina2023/Open6DOR"
+    video_url: "https://www.youtube.com/watch?v=ekeKHs2eqsE"
     media_type: "image"
     image: "/assets/img/publications/open6dor.webp"
     width: 848
@@ -600,6 +605,7 @@ main:
     page: "https://pku-epic.github.io/GAMMA/"
     code: "https://github.com/user432/gamma"
     github_repo: "user432/gamma"
+    video_url: "https://www.youtube.com/watch?v=SWK463puSp0"
     media_type: "video"
     image: "/assets/video/gamma_hd_poster.webp"
     video_mp4: "/assets/video/gamma_hd.mp4"

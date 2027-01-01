@@ -237,6 +237,15 @@
             <a href="{{ link.code }}" class="pill-btn" target="_blank" rel="noopener noreferrer">Code</a>
             {%- endif -%}
 
+            {%- if link.video_url and link.video_url != "" -%}
+            <a href="{{ link.video_url }}" class="pill-btn pill-btn--video" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true" focusable="false">
+                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+              </svg>
+              Video
+            </a>
+            {%- endif -%}
+
             {%- if link.hf_models and link.hf_models != "" -%}
             <a href="{{ link.hf_models }}" class="pill-btn pill-btn--hf" target="_blank" rel="noopener noreferrer" title="Model checkpoints on Hugging Face">
               <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
