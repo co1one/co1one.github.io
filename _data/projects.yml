@@ -6,7 +6,6 @@ main:
     year: 2026
     time: "2026"
     selected: true
-    role: "Solo Full-Stack"
     overview: "Built RealDexUMI to collect dexterous manipulation data and enable zero-gap transfer across different robot bodies using the U1 end-effector."
     video_url: "https://www.youtube.com/watch?v=CkSxiHJFJw8"
     website: "https://beingbeyond.com/products/u1"
@@ -27,7 +26,6 @@ main:
     year: 2025
     time: "2025"
     selected: true
-    role: "Solo Full-Stack"
     overview: "Built the world's first desktop robotic system combining a dexterous hand, robotic arm, and active vision, designed for seamless integration with advanced embodied AI algorithms."
     video_url: "https://www.youtube.com/watch?v=XRCcJAU84yA"
     website: "https://beingbeyond.com/products/d1/"
@@ -58,7 +56,6 @@ main:
     year: 2025
     time: "2025"
     selected: true
-    role: "Solo Full-Stack"
     award: "Hackathon Champion"
     overview: "Built in one week during a hackathon, this is my first fully self-developed desktop dual-arm companion robot. It supports grasping, navigation, visual tracking, and a full speech pipeline (ASR & TTS), powered by an emotionally aware agent framework."
     media_type: "video"
