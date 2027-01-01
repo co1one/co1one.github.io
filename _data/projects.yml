@@ -106,12 +106,9 @@ main:
     year: 2025
     time: "2025"
     selected: false
-    overview: "An open-source, 3D-printable adaptive 2-finger gripper for robotics research, built around DYNAMIXEL XL330/XC330 servos with STEP CAD models, BOM, and an optional Unitree G1 mounting flange (used in DemoHLM)."
+    overview: "An open-source, 3D-printable adaptive 2-finger gripper for robotic manipulation, compatible with Unitree G1."
     code: "https://github.com/co1one/open_adaptive_2finger_gripper"
     related_pub: "demohlm"
-    notes:
-      - "STEP CAD & BOM"
-      - "CC BY-NC 4.0"
     media_type: "image"
     image: "/assets/img/projects/open_adaptive_gripper.webp"
     width: 878
